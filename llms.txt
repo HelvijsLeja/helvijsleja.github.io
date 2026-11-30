@@ -28,4 +28,4 @@ Programme: participant in Urban Mobility Incubator 2026 (https://www.urbanmobili
 - Planned (not available): features for parents, hazard reporting from the app, more cities. No dates.
 - Coverage: Riga, Latvia. Danger zones (railway crossings, tram crossings and stops, pedestrian crossings, dangerous intersections) are based on OpenStreetMap data.
 - Pricing: free during beta. Paid plans are not yet available.
-- Data privacy: your location is checked against danger zones on your phone and your coordinates are not sent to our servers. When you enter or leave a danger zone, the zone and the time are saved to your account for 90 days, then deleted. You can export or delete this history in the app.
+- Data privacy: your location is checked against danger zones on your phone and your coordinates are not sent to our servers. When you enter or leave a danger zone, the zone and the time are saved to your account for 90 days, then deleted. You can export or delete this history in the app. We use this history for overall statistics (totals only). The app has no third-party analytics or advertising SDKs.
