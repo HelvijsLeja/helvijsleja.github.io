@@ -674,6 +674,12 @@
   .video-text summary:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 2px; border-radius: 4px; }
   .video-text p { margin-top: 6px; text-align: left; }
 
+  /* How-to video (How It Works): same player look, centred column */
+  .howto-section h2 { margin-bottom: 0; }
+  .howto-video { max-width: 960px; margin: 32px auto 0; }
+  .howto-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: #050A14; }
+  .howto-video .video-text { max-width: 720px; margin-inline: auto; }
+
   /* ── Scroll indicator ── */
   .scroll-hint {
     position: absolute;
@@ -1299,6 +1305,25 @@
   <p class="how-note reveal" data-i18n="how_note">CrossAware is an aid, not a guarantee: alerts can be late or missed. Always look and listen yourself.</p>
 </section>
 
+<!-- How-to video (self-hosted, music + sound effects, no autoplay, starts with sound when played) -->
+<section class="section howto-section" aria-labelledby="howtoTitle">
+  <div class="section-label reveal" style="text-align:center" data-i18n="howto_label">Getting started</div>
+  <h2 class="reveal" style="text-align:center" id="howtoTitle" data-i18n="howto_h2">Get started in 40 seconds</h2>
+  <figure class="howto-video reveal">
+    <video controls playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-howto-poster.jpg" aria-describedby="howtoDesc">
+      <source src="media/crossaware-howto-en-audio.mp4" type="video/mp4"/>
+      <a href="media/crossaware-howto-en-audio.mp4" data-i18n="howto_fallback">Download the video (MP4, 7.8 MB)</a>
+    </video>
+    <figcaption>
+      <p class="video-note" data-i18n="howto_note">Music and sound effects, no speech; the on-screen text and app screens are in English.</p>
+      <details class="video-text">
+        <summary data-i18n="howto_text_label">Text version of the video</summary>
+        <p id="howtoDesc" data-i18n="howto_desc">Get started with CrossAware. 1. Join the beta and install the app (hello@crossaware.com). 2. Create an account with your email. 3. Allow location, all the time, so alerts also work in the background. 4. Allow notifications. 5. Choose how you move: walking, bike or scooter. You’re set. Alerts are on. Always look and listen.</p>
+      </details>
+    </figcaption>
+  </figure>
+</section>
+
 <!-- Features -->
 <section class="section">
   <div class="section-label reveal" data-i18n="feat_label">Features</div>
@@ -1831,6 +1856,12 @@
       video_note: "Music and sound effects, no speech; the on-screen text is in English.",
       video_fallback: "Download the video (MP4, 6.3 MB)",
       video_text_label: "Text version of the video",
+      howto_label: "Getting started",
+      howto_h2: "Get started in 40 seconds",
+      howto_note: "Music and sound effects, no speech; the on-screen text and app screens are in English.",
+      howto_fallback: "Download the video (MP4, 7.8 MB)",
+      howto_text_label: "Text version of the video",
+      howto_desc: "Get started with CrossAware. 1. Join the beta and install the app (hello@crossaware.com). 2. Create an account with your email. 3. Allow location, all the time, so alerts also work in the background. 4. Allow notifications. 5. Choose how you move: walking, bike or scooter. You’re set. Alerts are on. Always look and listen.",
       video_desc: "Headphones on, it’s easy to miss the city around you. CrossAware warns you near mapped crossings. With headphones, your audio gets quieter and a voice says “Be aware!”. Without headphones, a notification, without voice. Android beta, iPhone by invitation. Zones in Riga. An extra heads-up in the city. Always look and listen. Join the beta: hello@crossaware.com.",
       sound_label: 'What Gets Controlled',
       sound_h2a: "All your media audio,",
@@ -1981,6 +2012,12 @@
       video_note: "Video ir angļu valodā: ar mūziku un skaņas efektiem, bez runas, teksts ekrānā angliski.",
       video_fallback: "Lejupielādēt video (MP4, 6,3 MB, angļu valodā)",
       video_text_label: "Video teksts latviski",
+      howto_label: "Kā sākt",
+      howto_h2: "Sāc lietot 40 sekundēs",
+      howto_note: "Video ir angļu valodā: ar mūziku un skaņas efektiem, bez runas; teksts un lietotnes ekrāni angliski.",
+      howto_fallback: "Lejupielādēt video (MP4, 7,8 MB, angļu valodā)",
+      howto_text_label: "Video teksts latviski",
+      howto_desc: "Kā sākt lietot CrossAware. 1. Piesakies beta testam un uzstādi lietotni (hello@crossaware.com). 2. Izveido kontu ar savu e-pastu. 3. Atļauj piekļuvi atrašanās vietai vienmēr, lai brīdinājumi darbotos arī fonā. 4. Atļauj paziņojumus. 5. Izvēlies, kā pārvietojies: kājām, ar riteni vai skrejriteni. Viss gatavs, brīdinājumi ir ieslēgti. Vienmēr skaties un klausies.",
       video_desc: "Austiņās viegli palaist garām pilsētu sev apkārt. CrossAware brīdina pie kartē atzīmētām pārejām. Ar austiņām skaņa kļūst klusāka, un balss saka „Be aware!”. Bez austiņām: paziņojums, bez balss. Android beta, iPhone pēc uzaicinājuma. Zonas Rīgā. Papildu brīdinājums pilsētā. Vienmēr skaties un klausies. Piesakies beta testam: hello@crossaware.com.",
       sound_label: 'Kas tiek kontrolēts',
       sound_h2a: "Visa tava multivides skaņa,",
