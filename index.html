@@ -1351,7 +1351,7 @@
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(239,68,68,0.12)">🔋</div>
       <h3 data-i18n="feat3_title">Works in the Background</h3>
-      <p data-i18n="feat3_body">CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, "CrossAware zone monitoring". If you close the app on iPhone by swiping it away in the app switcher, alerts may not arrive until you open it again. You turn it on and off with one button in the app (Start / Stop).</p>
+      <p data-i18n="feat3_body">CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, "CrossAware zone monitoring". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn it on and off with one button in the app (Start / Stop).</p>
     </div>
     <div class="feature-card" style="border-color:rgba(139,92,246,0.2);background:linear-gradient(135deg,#0D1424,#150D1F);">
       <div class="feature-icon" style="background:rgba(139,92,246,0.12)">🔊</div>
@@ -1478,7 +1478,7 @@
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q10">Can CrossAware miss an alert?</h3></summary>
-      <p data-i18n="faq_a10">Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location is turned off or a place is not in our danger-zone map. Always look and listen yourself.</p>
+      <p data-i18n="faq_a10">Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself.</p>
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q11">What languages is CrossAware in?</h3></summary>
@@ -1669,7 +1669,7 @@
       "name": "Can CrossAware miss an alert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location is turned off or a place is not in our danger-zone map. Always look and listen yourself."
+        "text": "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself."
       }
     },
     {
@@ -1817,7 +1817,7 @@
       faq_q9: "Can I stop alerts while I'm on a bus or in a car?",
       faq_a9: "Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter.",
       faq_q10: "Can CrossAware miss an alert?",
-      faq_a10: "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location is turned off or a place is not in our danger-zone map. Always look and listen yourself.",
+      faq_a10: "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself.",
       faq_q11: "What languages is CrossAware in?",
       faq_a11: "Latvian and English. The whole app, its notifications and the spoken warning use the language you choose in the app. In Latvian the voice says \"Uzmanību!\" if a Latvian voice is installed on your phone, otherwise \"Be aware!\" in English.",
       footer_pp: "For micromobility operators: Pause & Pass →",
@@ -1897,7 +1897,7 @@
       feat2_title: "Movement modes",
       feat2_body: "Choose the modes you want alerts in: Walking, Bike or scooter, Vehicle. Vehicle is off by default. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter. Speed readings and motion activity stay on your phone, without coordinates, and are not sent to us.",
       feat3_title: "Works in the Background",
-      feat3_body: "CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, \"CrossAware zone monitoring\". If you close the app on iPhone by swiping it away in the app switcher, alerts may not arrive until you open it again. You turn it on and off with one button in the app (Start / Stop).",
+      feat3_body: "CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, \"CrossAware zone monitoring\". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn it on and off with one button in the app (Start / Stop).",
       feat7_title: "Spoken warning",
       feat7_body: "A short spoken warning and a notification, so you don't need to look at the screen. You hear \"Uzmanību!\" if the app is set to Latvian and your phone has a Latvian voice installed, otherwise \"Be aware!\" in English.",
       feat8_title: "Latvian or English",
@@ -1973,7 +1973,7 @@
       faq_q9: "Vai varu izslēgt brīdinājumus, kad braucu autobusā vai auto?",
       faq_a9: "Jā, tam ir paredzēti pārvietošanās režīmi. Lietotnē izvēlies, kad saņemt brīdinājumus: ejot kājām, braucot ar riteni vai skrejriteni, braucot transportlīdzeklī. Režīms „Transportlīdzeklis” pēc noklusējuma ir izslēgts. CrossAware tavā tālrunī nosaka, kā tu pārvietojies, pēc GPS ātruma un, ja atļauts, kustību atpazīšanas. Tas var kļūdīties: ja tas nav skaidrs, režīmi brīdinājumus neapklusina, tāpēc lēni braucošā autobusā vai auto brīdinājums var pienākt. Ja ilgāk par 30 s brauc ātrāk par 35 km/h, tas skaitās „Transportlīdzeklis”, arī ar riteni vai skrejriteni.",
       faq_q10: "Vai CrossAware var nebrīdināt?",
-      faq_a10: "Jā. CrossAware ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt, piemēram, ja GPS ir neprecīzs, atrašanās vieta ir izslēgta vai vietas nav mūsu bīstamo zonu kartē. Vienmēr skaties un klausies.",
+      faq_a10: "Jā. CrossAware ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt, piemēram, ja GPS ir neprecīzs, atrašanās vieta vai paziņojumi ir izslēgti, lietotne Android iestatījumos ir piespiedu kārtā apturēta vai dažos tālruņos aizvērta no nesen lietoto saraksta, akumulatora taupīšana ierobežo lietotni fonā vai vietas nav mūsu bīstamo zonu kartē. Vienmēr skaties un klausies.",
       faq_q11: "Kādās valodās ir CrossAware?",
       faq_a11: "Latviešu un angļu valodā. Visa lietotne, tās paziņojumi un balss brīdinājums ir lietotnē izvēlētajā valodā. Latviešu valodā balss saka „Uzmanību!”, ja tālrunī ir uzstādīta latviešu balss, citādi „Be aware!” angliski.",
       footer_pp: "Mikromobilitātes operatoriem: Pause & Pass →",
@@ -2053,7 +2053,7 @@
       feat2_title: "Pārvietošanās režīmi",
       feat2_body: "Izvēlies režīmus, kuros saņemt brīdinājumus: „Iešana kājām”, „Ritenis / skrejritenis”, „Transportlīdzeklis”. Režīms „Transportlīdzeklis” pēc noklusējuma ir izslēgts. Ja ilgāk par 30 s brauc ātrāk par 35 km/h, tas skaitās „Transportlīdzeklis”, arī ar riteni vai skrejriteni. Ātruma mērījumi un kustību aktivitāte paliek tavā tālrunī, bez koordinātām, un mums netiek sūtīti.",
       feat3_title: "Darbojas fonā",
-      feat3_body: "CrossAware izmanto atrašanās vietu fonā, arī tad, kad lietotne nav atvērta vai ekrāns ir izslēgts, lai brīdinātu tevi pie bīstamajām zonām; kamēr darbojas zonu uzraudzība, Android rāda pastāvīgu paziņojumu „CrossAware zonu uzraudzība”. Ja iPhone lietotni aizver, pavelkot to prom no lietotņu pārslēdzēja, brīdinājumi var nepienākt, līdz to atkal atver. To ieslēdz un izslēdz ar vienu pogu lietotnē („Sākt” / „Apturēt”).",
+      feat3_body: "CrossAware izmanto atrašanās vietu fonā, arī tad, kad lietotne nav atvērta vai ekrāns ir izslēgts, lai brīdinātu tevi pie bīstamajām zonām; kamēr darbojas zonu uzraudzība, Android rāda pastāvīgu paziņojumu „CrossAware zonu uzraudzība”. Brīdinājumi var darboties arī tad, ja lietotni aizver, pavelkot to prom no nesen lietoto lietotņu saraksta, taču ne katrā tālrunī. Tie apstājas, ja Android iestatījumos lietotni piespiedu kārtā aptur (Force stop), līdz to atkal atver, un dažos tālruņos akumulatora taupīšana tos var aizkavēt vai apturēt. Pēc tālruņa restartēšanas vienreiz atver CrossAware. To ieslēdz un izslēdz ar vienu pogu lietotnē („Sākt” / „Apturēt”).",
       feat7_title: "Balss brīdinājums",
       feat7_body: "Īss balss brīdinājums un paziņojums, lai uz ekrānu nebūtu jāskatās. Ja lietotne ir latviešu valodā un tālrunī ir uzstādīta latviešu balss, tu dzirdi „Uzmanību!”, citādi „Be aware!” angliski.",
       feat8_title: "Latviešu vai angļu valodā",
