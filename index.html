@@ -1072,6 +1072,13 @@
 
   .how-note { max-width: 720px; margin: 28px auto 0; text-align: center; color: #D1D5DB; font-size: var(--fs-body-sm); line-height: var(--lh-body); }
 
+  /* Explainer video: intrinsic size via width/height + aspect-ratio, so no layout shift */
+  .video-section h2 { margin-bottom: 0; }
+  .video-note { max-width: 720px; margin: 16px auto 0; text-align: center; color: var(--muted); font-size: var(--fs-body-sm); line-height: var(--lh-body); }
+  .video-wrap { max-width: 960px; margin: 32px auto 0; }
+  .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--border); background: #050A14; }
+  .video-desc { max-width: 720px; margin: 20px auto 0; text-align: center; color: #D1D5DB; font-size: var(--fs-body-sm); line-height: var(--lh-body); }
+
   /* ── Features ── */
   .features-grid {
     display: grid;
@@ -1561,6 +1568,20 @@
     </div>
   </div>
   <p class="how-note reveal" data-i18n="how_note">CrossAware is an aid, not a guarantee: alerts can be late or missed. Always look and listen yourself.</p>
+</section>
+
+<!-- Explainer video (self-hosted, no autoplay, no third-party embed) -->
+<section class="section video-section" aria-labelledby="videoTitle">
+  <div class="section-label reveal" style="text-align:center" data-i18n="video_label">Video</div>
+  <h2 class="reveal" style="text-align:center" id="videoTitle" data-i18n="video_h2">CrossAware in 35 seconds</h2>
+  <p class="video-note reveal" data-i18n="video_note">No sound; the on-screen text is in English.</p>
+  <figure class="video-wrap reveal">
+    <video controls muted playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-explainer-poster.jpg" aria-describedby="videoDesc">
+      <source src="media/crossaware-explainer-en.mp4" type="video/mp4"/>
+      <a href="media/crossaware-explainer-en.mp4" data-i18n="video_fallback">Download the video (MP4, 4.9 MB)</a>
+    </video>
+    <figcaption class="video-desc" id="videoDesc" data-i18n="video_desc">What the video shows: Headphones on, it’s easy to miss the city around you. CrossAware warns you near mapped crossings. With headphones, your audio gets quieter and a voice says “Be aware!”. Without headphones, a notification, without voice. Android beta, iPhone by invitation. Zones in Riga. An extra heads-up in the city. Always look and listen. Join the beta: hello@crossaware.com.</figcaption>
+  </figure>
 </section>
 
 <!-- Features -->
@@ -2099,6 +2120,11 @@
       step3_title: "Volume drops, you hear a warning",
       step3_body: "About 15 metres before a danger zone, media volume drops and a short voice warns you. After you leave the zone, volume goes back to where it was. With “Alert even without headphones” turned on, your phone shows a notification with the standard notification sound (and vibrates on Android) near a danger zone; the voice alert and music ducking happen only with headphones.",
       how_note: "CrossAware is an aid, not a guarantee: alerts can be late or missed. Always look and listen yourself.",
+      video_label: "Video",
+      video_h2: "CrossAware in 35 seconds",
+      video_note: "No sound; the on-screen text is in English.",
+      video_fallback: "Download the video (MP4, 4.9 MB)",
+      video_desc: "What the video shows: Headphones on, it’s easy to miss the city around you. CrossAware warns you near mapped crossings. With headphones, your audio gets quieter and a voice says “Be aware!”. Without headphones, a notification, without voice. Android beta, iPhone by invitation. Zones in Riga. An extra heads-up in the city. Always look and listen. Join the beta: hello@crossaware.com.",
       sound_label: 'What Gets Controlled',
       sound_h2a: "All your media audio,",
       sound_h2b: "turned down near danger zones",
@@ -2253,6 +2279,11 @@
       step3_title: "Skaļums samazinās, tu dzirdi brīdinājumu",
       step3_body: "Apmēram 15 metrus pirms bīstamās zonas multivides skaļums samazinās un īsa balss tevi brīdina. Kad izej no zonas, skaļums atgriežas iepriekšējā līmenī. Ja iestatījumos ieslēdz „Brīdināt arī bez austiņām”, tālrunis pie bīstamās zonas parāda paziņojumu ar sistēmas paziņojuma skaņu (Android arī vibrē), bet balss brīdinājums un mūzikas pieklusināšana notiek tikai ar austiņām.",
       how_note: "CrossAware ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt. Vienmēr skaties un klausies.",
+      video_label: "Video",
+      video_h2: "CrossAware 35 sekundēs",
+      video_note: "Video ir angļu valodā: bez skaņas, teksts ekrānā angliski.",
+      video_fallback: "Lejupielādēt video (MP4, 4,9 MB, angļu valodā)",
+      video_desc: "Ko rāda video (angļu valodā): Austiņās viegli palaist garām pilsētu sev apkārt. CrossAware brīdina pie kartē atzīmētām pārejām. Ar austiņām skaņa kļūst klusāka, un balss saka „Be aware!”. Bez austiņām: paziņojums, bez balss. Android beta, iPhone pēc uzaicinājuma. Zonas Rīgā. Papildu brīdinājums pilsētā. Vienmēr skaties un klausies. Piesakies beta testam: hello@crossaware.com.",
       sound_label: 'Kas tiek kontrolēts',
       sound_h2a: "Visa tava multivides skaņa,",
       sound_h2b: "pieklusināta bīstamo zonu tuvumā",
