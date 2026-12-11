@@ -587,6 +587,10 @@
   @media (min-width: 1200px) {
     .hero-grid { max-width: 1240px; grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr); gap: clamp(32px, 4vw, 64px); }
   }
+  /* Two columns: video top lines up with the headline (below the badge), not centred on the tall copy column */
+  @media (min-width: 901px) {
+    .hero-visual { align-self: start; margin-top: 72px; }
+  }
   /* Phones: video nearly edge to edge (hero has overflow: hidden, so no horizontal scroll) */
   @media (max-width: 600px) {
     .hero .hero-video { width: calc(100% + 24px); margin-inline: -12px; }
