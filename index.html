@@ -583,6 +583,14 @@
     .hero .scroll-hint { display: none; }
     .hero::after { top: auto; bottom: 0; left: 50%; }
   }
+  /* Wide screens: larger hero video (~630–650 px at 1280–1440). 900–1199 px keeps 1.1fr / 0.9fr */
+  @media (min-width: 1200px) {
+    .hero-grid { max-width: 1240px; grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr); gap: clamp(32px, 4vw, 64px); }
+  }
+  /* Phones: video nearly edge to edge (hero has overflow: hidden, so no horizontal scroll) */
+  @media (max-width: 600px) {
+    .hero .hero-video { width: calc(100% + 24px); margin-inline: -12px; }
+  }
 
   /* ── Waitlist form ── */
   .waitlist-form {
