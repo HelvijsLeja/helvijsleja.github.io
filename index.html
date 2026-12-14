@@ -899,8 +899,13 @@
   /* ── Features ── */
   .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 16px;
+  }
+
+  /* 320px screens: long words in headings must not push the page sideways */
+  @media (max-width: 360px) {
+    h2 { font-size: min(var(--fs-h2), 8.2vw); overflow-wrap: break-word; }
   }
 
   .feature-card {
