@@ -589,7 +589,18 @@
   }
   /* Two columns: video top lines up with the headline (below the badge), not centred on the tall copy column */
   @media (min-width: 901px) {
-    .hero-visual { align-self: start; margin-top: 72px; }
+    .hero-copy { grid-column: 1; grid-row: 1; }
+    .hero-visual { grid-column: 2; grid-row: 1; align-self: start; margin-top: 72px; }
+    .hero-grid { row-gap: 40px; }
+    .hero-join { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%; max-width: 520px; text-align: center; }
+    .hero-join .platform-badges, .hero-join .platform-opts { justify-content: center; }
+    .hero-join .hero-signup { max-width: none; }
+    .hero-join .platform-choice legend { width: 100%; text-align: center; }
+  }
+  .hero-copy .hero-sub { margin-bottom: 0; }
+  /* One column: keep the old 32px between intro text and the join block */
+  @media (max-width: 900px) {
+    .hero-join { margin-top: -16px; }
   }
   /* Phones: video nearly edge to edge (hero has overflow: hidden, so no horizontal scroll) */
   @media (max-width: 600px) {
@@ -1084,6 +1095,10 @@
 
   <p class="hero-sub" data-i18n="hero_sub">With headphones on, it is easy to miss the city around you. CrossAware lowers your music, podcasts and videos as you approach a dangerous junction, a crossing, tram tracks or a railway crossing.</p>
 
+  </div>
+
+  <!-- Join block: centred below both columns on wide screens, stays between copy and video on narrow ones -->
+  <div class="hero-join">
   <!-- Platform badges -->
   <div class="platform-badges">
     <div class="platform-badge android-badge">
