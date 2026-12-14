@@ -901,6 +901,8 @@
     gap: 16px;
   }
 
+  .join-title { margin: 0 0 20px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: clamp(22px, 2.6vw, 32px); line-height: var(--lh-snug); color: #fff; text-wrap: balance; }
+  .join-title .grad-text { display: block; }
   /* 320px screens: long words in headings must not push the page sideways */
   @media (max-width: 360px) {
     h2 { font-size: min(var(--fs-h2), 8.2vw); overflow-wrap: break-word; }
@@ -1080,6 +1082,7 @@
 
   <!-- Join block: centred below both columns on wide screens, stays between copy and video on narrow ones -->
   <div class="hero-join">
+  <p class="join-title"><span data-i18n="cta_h2a">Become a beta tester.</span> <span data-i18n="cta_h2b" class="grad-text">Free while we test.</span></p>
   <!-- Platform badges -->
   <div class="platform-badges">
     <div class="platform-badge android-badge">
@@ -1793,6 +1796,8 @@
       faq_a11: "Latvian and English. The whole app, its notifications and the spoken warning use the language you choose in the app. In Latvian the voice says \"Uzmanību!\" if a Latvian voice is installed on your phone, otherwise \"Be aware!\" in English.",
       footer_pp: "For micromobility operators: Pause & Pass →",
       nav_cta: "Join the beta",
+      cta_h2a: "Become a beta tester.",
+      cta_h2b: "Free while we test.",
       hero_badge: "Android beta open · iOS testing available · Riga, Latvia",
       hero_h1a: "Hear. Cross.",
       hero_h1b: "Carry on.",
@@ -1943,6 +1948,8 @@
       faq_a11: "Latviešu un angļu valodā. Visa lietotne, tās paziņojumi un balss brīdinājums ir lietotnē izvēlētajā valodā. Latviešu valodā balss saka „Uzmanību!”, ja tālrunī ir uzstādīta latviešu balss, citādi „Be aware!” angliski.",
       footer_pp: "Mikromobilitātes operatoriem: Pause & Pass →",
       nav_cta: "Pievienoties testiem",
+      cta_h2a: "Kļūsti par beta testētāju.",
+      cta_h2b: "Bez maksas, kamēr testējam.",
       hero_badge: "Android beta atvērta · iOS testēšana pieejama · Rīga, Latvija",
       hero_h1a: "Sadzirdi. Šķērso.",
       hero_h1b: "Turpini.",
