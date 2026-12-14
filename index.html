@@ -655,7 +655,6 @@
   .platform-choice { border: 0; margin: 0; padding: 0; min-width: 0; }
   .platform-choice legend { padding: 0; margin-bottom: 4px; font-size: var(--fs-small); font-weight: var(--fw-semibold); color: #fff; }
   .platform-opts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .final-cta .platform-opts { justify-content: center; }
   .platform-opt { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline-end: 4px; cursor: pointer; font-size: var(--fs-body); color: #E5E7EB; }
   .platform-opt input { inline-size: 1.25em; aspect-ratio: 1; margin: 0; accent-color: var(--blue-light); cursor: pointer; }
   .platform-opt input:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
@@ -829,7 +828,6 @@
     .steps { grid-template-columns: 1fr; }
     /* Constrain decorative glows so scrollWidth never exceeds viewport */
     .hero::after { width: 100vw; height: 100vw; }
-    .final-cta::before { width: 100vw; height: 60vw; }
   }
   /* Mobile: logo + language switcher on row 1, full-width CTA on row 2 (fits EN and longer LV) */
   @media (max-width: 480px) {
@@ -965,31 +963,9 @@
   }
 
   /* ── Final CTA ── */
-  .final-cta {
-    text-align: center;
-    padding: 120px 24px;
-    position: relative;
-    overflow: hidden;
-  }
 
-  .final-cta::before {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px; height: 400px;
-    background: radial-gradient(ellipse, rgba(37,99,235,0.15), transparent 70%);
-    pointer-events: none;
-  }
 
-  .final-cta h2 { margin-bottom: 16px; }
 
-  .final-cta p {
-    color: var(--muted);
-    font-size: var(--fs-lead); line-height: var(--lh-relaxed);
-    margin-bottom: 48px;
-    font-weight: var(--fw-light);
-  }
 
   /* ── Footer ── */
   footer {
@@ -1512,35 +1488,6 @@
   <p style="color:var(--muted);font-size:var(--fs-xs);line-height:var(--lh-body);margin:24px auto 0;max-width:720px;text-align:center" data-i18n="tm_note">Life360, Findmykids, Pingo, Qustodio and Google Family Link are trademarks of their respective owners. CrossAware is not affiliated with, endorsed by or sponsored by them.</p>
 </section>
 
-<!-- Final CTA -->
-
-<section class="final-cta">
-  <div style="position:relative;z-index:1">
-    <div class="section-label reveal" style="text-align:center" data-i18n="cta_label">Beta testing</div>
-    <h2 class="reveal"><span data-i18n="cta_h2a">Become a beta tester.</span><br/><span data-i18n="cta_h2b" class="grad-text">Free while we test.</span></h2>
-    <p class="reveal" data-i18n="cta_sub">Free during beta. Android beta testing is open. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. Riga first.</p>
-
-    <form action="https://formspree.io/f/xaqvbzpa" method="POST" class="waitlist-form reveal" style="margin:0 auto 20px" onsubmit="handleSignup(event)" data-success="successMsg2">
-      <fieldset class="platform-choice">
-        <legend data-i18n="platform_legend">Which phone do you want to test on?</legend>
-        <div class="platform-opts">
-          <label class="platform-opt"><input type="checkbox" name="platform_android" value="yes"/> Android</label>
-          <label class="platform-opt"><input type="checkbox" name="platform_ios" value="yes"/> iOS</label>
-        </div>
-        <span class="platform-error" id="platformError2" data-i18n="platform_error" hidden>Choose at least one: Android or iOS.</span>
-      </fieldset>
-      <div class="email-hint" id="emailHint2" data-i18n="email_hint">Android: the e-mail of your Google account. iOS: the e-mail of your Apple Account, where your TestFlight invite will go.</div>
-      <label class="sr-only" for="emailInput2">Email</label><input class="waitlist-input" type="email" name="email" id="emailInput2" autocomplete="email" placeholder="you@example.com" aria-describedby="emailHint2" required/>
-      <input type="hidden" name="platforms" value=""/>
-      <input type="hidden" name="_subject" value="CrossAware Beta — New Sign-up"/>
-      <button type="submit" class="waitlist-btn" data-i18n="join_waitlist">Join the beta</button>
-    </form>
-    <div class="success-msg" id="successMsg2" style="margin:0 auto 20px" tabindex="-1"></div>
-    <!-- Legal teksts (v1.9, 2026-12-03): publicēt tikai kopā ar privacy v1.9 -->
-    <p class="waitlist-note reveal" data-i18n="privacy_note">Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA "DAGAR" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). Leave anytime. Under 13? A parent signs up. <a href="/privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a></p>
-  </div>
-</section>
-
 <!-- Privacy Policy Modal -->
 
 
@@ -1941,12 +1888,6 @@
       rm4_title: "Later: more cities and parent features",
       rm4_body: "Planned, no dates yet: other Latvian and Baltic cities, reporting hazards from the app and features for parents.",
       rm4_tag: '🌍 Future',
-      cta_label: "Beta testing",
-      cta_h2a: "Become a beta tester.",
-      cta_h2b: "Free while we test.",
-      cta_sub: "Free during beta. Android beta testing is open. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. Riga first.",
-      join_waitlist: "Join the beta",
-      privacy_note: "Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA \"DAGAR\" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). Leave anytime. Under 13? A parent signs up. <a href=\"/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privacy Policy</a>", // Legal v1.9 (2026-12-03)
       footer_copy: '© 2026 CrossAware. Made in Riga 🇱🇻',
       footer_privacy: 'Privacy',
       footer_contact: 'Contact',
@@ -2097,12 +2038,6 @@
       rm4_title: "Vēlāk: vairāk pilsētu un funkcijas vecākiem",
       rm4_body: "Plānots, bez datumiem: citas Latvijas un Baltijas pilsētas, bīstamu zonu ziņošana lietotnē un funkcijas vecākiem.",
       rm4_tag: '🌍 Nākotne',
-      cta_label: "Beta testēšana",
-      cta_h2a: "Kļūsti par beta testētāju.",
-      cta_h2b: "Bez maksas, kamēr testējam.",
-      cta_sub: "Beta laikā bez maksas. Android beta testēšana ir atvērta. CrossAware jau var testēt arī iOS: piesakies, un mēs tevi uzaicināsim caur TestFlight. Rīga pirmā.",
-      join_waitlist: "Pieteikties beta testam",
-      privacy_note: "Norādi sava Google konta (Android) vai Apple konta (iPhone) e-pastu. SIA „DAGAR” to izmantos tikai, lai uzaicinātu tevi izvēlētajā beta testā: caur Google Play (Google to saņem testētāju sarakstam) vai Apple TestFlight (Apple nosūta uzaicinājumu un dalās ar mums ar beta versijas avāriju un lietošanas datiem). Pieteikumus apkopo Formspree (ASV). Atteikties vari jebkurā brīdī. Jaunāks par 13? Piesaka vecāks. <a href=\"/lv/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privātuma politika</a>", // Legal v1.9 (2026-12-03)
       footer_copy: '© 2026 CrossAware. Veidots Rīgā 🇱🇻',
       footer_privacy: 'Privātums',
       footer_contact: 'Kontakti',
