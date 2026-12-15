@@ -1321,7 +1321,7 @@
   <div class="section-label reveal" style="text-align:center" data-i18n="howto_label">Getting started</div>
   <h2 class="reveal" style="text-align:center" id="howtoTitle" data-i18n="howto_h2">Get started in 40 seconds</h2>
   <figure class="howto-video reveal">
-    <video controls playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-howto-poster.jpg" aria-describedby="howtoDesc">
+    <video id="howtoVideo" controls playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-howto-poster.jpg" aria-describedby="howtoDesc">
       <source src="media/crossaware-howto-en-audio.mp4" type="video/mp4"/>
       <a href="media/crossaware-howto-en-audio.mp4" data-i18n="howto_fallback">Download the video (MP4, 7.8 MB)</a>
     </video>
@@ -1989,16 +1989,16 @@
       step3_title: "Pie bīstamās zonas CrossAware tevi brīdina",
       step3_body: "Ar austiņām, tuvojoties bīstamai zonai, multivides skaļums samazinās un īsa balss tevi brīdina. Android tālrunī skaļums atgriežas iepriekšējā līmenī, kad izej no zonas; iPhone citu skaņu pieklusina tikai balss brīdinājuma laikā. Bez austiņām pēc noklusējuma tālrunis parāda paziņojumu ar sistēmas paziņojuma skaņu (Android arī vibrē), bez balss. Brīdinājums ir iestatīts aptuveni 15 m no kartē atzīmētās vietas. Precizitāte un laiks ir atkarīgi no GPS signāla un ierīces, un brīdinājums var kavēties, tāpēc vienmēr skaties un klausies.",
       how_note: "CrossAware ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt. Vienmēr skaties un klausies.",
-      video_note: "Video ir angļu valodā: ar mūziku un skaņas efektiem, bez runas, teksts ekrānā angliski.",
-      video_fallback: "Lejupielādēt video (MP4, 6,3 MB, angļu valodā)",
+      video_note: "Mūzika un skaņas efekti, bez runas; teksts ekrānā latviski.",
+      video_fallback: "Lejupielādēt video (MP4, 6,4 MB)",
       video_text_label: "Video teksts latviski",
       howto_label: "Kā sākt",
       howto_h2: "Sāc lietot 40 sekundēs",
-      howto_note: "Video ir angļu valodā: ar mūziku un skaņas efektiem, bez runas; teksts un lietotnes ekrāni angliski.",
-      howto_fallback: "Lejupielādēt video (MP4, 7,8 MB, angļu valodā)",
+      howto_note: "Mūzika un skaņas efekti, bez runas; teksts un lietotnes ekrāni latviski.",
+      howto_fallback: "Lejupielādēt video (MP4, 7,9 MB)",
       howto_text_label: "Video teksts latviski",
-      howto_desc: "Kā sākt lietot CrossAware. 1. Piesakies beta testam un uzstādi lietotni (hello@crossaware.com). 2. Izveido kontu ar savu e-pastu. 3. Atļauj piekļuvi atrašanās vietai vienmēr, lai brīdinājumi darbotos arī fonā. 4. Atļauj paziņojumus. 5. Izvēlies, kā pārvietojies: kājām, ar riteni vai skrejriteni. Viss gatavs, brīdinājumi ir ieslēgti. Vienmēr skaties un klausies.",
-      video_desc: "Austiņās viegli palaist garām pilsētu sev apkārt. CrossAware brīdina pie kartē atzīmētām pārejām. Ar austiņām skaņa kļūst klusāka, un balss saka „Be aware!”. Bez austiņām: paziņojums, bez balss. Android beta, iPhone pēc uzaicinājuma. Zonas Rīgā. Papildu brīdinājums pilsētā. Vienmēr skaties un klausies. Piesakies beta testam: hello@crossaware.com.",
+      howto_desc: "Kā sākt lietot CrossAware. 1. Piesakies beta testam, instalē lietotni (hello@crossaware.com). 2. Izveido kontu ar savu e-pastu. 3. Atrašanās vieta: „Atļaut vienmēr”, lai brīdinājumi darbotos arī fonā. 4. Atļauj paziņojumus. 5. Izvēlies, kā pārvietojies: kājām, ar riteni vai skrejriteni. Darīts. Brīdinājumi ieslēgti. Vienmēr skaties un klausies.",
+      video_desc: "Austiņas ausīs. Viegli nesadzirdēt, kas notiek apkārt. CrossAware brīdina pie kartētām šķērsošanas vietām. Ar austiņām skaņa kļūst klusāka, un balss saka „Be aware!”. Bez austiņām: paziņojums bez balss. Android beta, iPhone ar uzaicinājumu. Zonas Rīgā. Papildu brīdinājums pilsētā. Vienmēr skaties un klausies. Pieteikties beta testam: hello@crossaware.com. Sadzirdi. Šķērso. Turpini.",
       sound_label: 'Kas tiek kontrolēts',
       sound_h2a: "Visa tava multivides skaņa,",
       sound_h2b: "pieklusināta bīstamo zonu tuvumā",
@@ -2085,6 +2085,36 @@
     // Sign-up forms: validity message follows the language
     document.querySelectorAll('form[data-success]').forEach(f => syncPlatforms(f));
 
+    // Videos follow the language (LV files have Latvian on-screen text)
+    syncVideos(lang);
+
+  }
+
+  // ── Videos: file, poster and lang per language (EN is the default markup) ─
+  const videoFiles = {
+    heroVideo: {
+      en: { src: 'media/crossaware-explainer-en-audio.mp4', poster: 'media/crossaware-explainer-poster.jpg' },
+      lv: { src: 'media/crossaware-explainer-lv-audio.mp4', poster: 'media/crossaware-explainer-lv-poster.jpg' }
+    },
+    howtoVideo: {
+      en: { src: 'media/crossaware-howto-en-audio.mp4', poster: 'media/crossaware-howto-poster.jpg' },
+      lv: { src: 'media/crossaware-howto-lv-audio.mp4', poster: 'media/crossaware-howto-lv-poster.jpg' }
+    }
+  };
+
+  function syncVideos(lang) {
+    Object.entries(videoFiles).forEach(([id, files]) => {
+      const v = document.getElementById(id);
+      const f = files[lang] || files.en;
+      const source = v && v.querySelector('source');
+      if (!source || source.getAttribute('src') === f.src) return;
+      if (!v.paused) v.pause();
+      source.setAttribute('src', f.src);
+      v.querySelector('a').setAttribute('href', f.src);
+      v.setAttribute('poster', f.poster);
+      v.lang = lang;
+      v.load();
+    });
   }
 
   // ── Tester sign-up: Android / iOS (at least one) ─────────────────────────
