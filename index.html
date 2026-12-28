@@ -704,6 +704,11 @@
   .howto-video { max-width: 960px; margin: 32px auto 0; }
   .howto-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: #050A14; }
   .howto-video .video-text { max-width: 720px; margin-inline: auto; }
+  /* Transport approaching: the warning is never smaller than the text around it and has no reveal animation */
+  .how-note.tr-text, .tr-list { font-size: var(--fs-body); }
+  .how-note.tr-warn { padding: 14px 18px; border: 1px solid rgba(245,158,11,0.45); border-radius: 12px; background: rgba(245,158,11,0.08); color: var(--text); font-weight: var(--fw-semibold); }
+  .tr-list { max-width: 720px; margin: 28px auto 0; padding-left: 22px; color: #D1D5DB; line-height: var(--lh-body); }
+  .tr-list li + li { margin-top: 10px; }
 
   /* ── Scroll indicator ── */
   .scroll-hint {
@@ -1365,6 +1370,33 @@
   </figure>
 </section>
 
+<!-- Transport approaching (in testing, existing testers only; self-hosted video, no autoplay) -->
+<section class="section howto-section" id="transport" aria-labelledby="transportTitle">
+  <div class="section-label reveal" style="text-align:center" data-i18n="tr_label">New feature · currently in testing</div>
+  <h2 class="reveal" style="text-align:center" id="transportTitle" data-i18n="tr_h2">Transport approaching</h2>
+  <p class="how-note tr-text" data-i18n="tr_lead">CrossAware can alert you when a train, tram, trolleybus or bus is approaching. For now, the feature is available only to existing testers, and we are still checking how it works on the street.</p>
+  <p class="how-note tr-text tr-warn" data-i18n="tr_warn">An aid only. An alert can be late or may not come at all. Silence does not mean that nothing is approaching. Always look and listen yourself.</p>
+  <figure class="howto-video reveal">
+    <video id="transportVideo" controls playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-transport-en-poster.jpg" aria-describedby="transportDesc">
+      <source src="media/crossaware-transport-en-audio.mp4" type="video/mp4"/>
+      <track kind="captions" src="media/crossaware-transport-en.vtt" srclang="en" label="English"/>
+      <a href="media/crossaware-transport-en-audio.mp4" data-i18n="tr_video_fallback">Download the video (MP4, 3.1 MB)</a>
+    </video>
+    <figcaption>
+      <p class="video-note" data-i18n="tr_video_note">Illustrative animation. Music and sound effects, no speech: a tone stands in for the app’s voice. The on-screen text is in English.</p>
+      <details class="video-text">
+        <summary data-i18n="tr_video_text_label">Text version of the video</summary>
+        <p id="transportDesc" data-i18n="tr_video_desc">With headphones on, it is easy to miss the city around you. Currently in testing. Transport approaching. A new CrossAware feature. Illustrative. Approaching: tram. “Be aware!” With headphones: a notification, vibration, quieter music and a voice. Illustrative. Approaching: tram. Without headphones: a notification and vibration. An aid only. Silence does not mean that nothing is approaching. Always look and listen yourself. CrossAware. Currently in testing. Existing testers only.</p>
+      </details>
+    </figcaption>
+  </figure>
+  <ul class="tr-list">
+    <li data-i18n="tr_p1">It works near transport routes and is built to be used with the phone locked in your pocket too. Tram, trolleybus and bus routes are in Riga.</li>
+    <li data-i18n="tr_p2">With headphones: a notification, vibration, quieter music and a voice. Without headphones: a notification and vibration, if allowed in the app and on your phone.</li>
+    <li data-i18n="tr_p3">Off by default; you turn it on in the app’s Settings. Near routes it uses about 110 MB of mobile data per hour and more battery.</li>
+  </ul>
+</section>
+
 <!-- Features -->
 <section class="section">
   <div class="section-label reveal" data-i18n="feat_label">Features</div>
@@ -1384,7 +1416,7 @@
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(239,68,68,0.12)">🔋</div>
       <h3 data-i18n="feat3_title">Works in the Background</h3>
-      <p data-i18n="feat3_body">CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, "CrossAware zone monitoring". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn it on and off with one button in the app (Start / Stop).</p>
+      <p data-i18n="feat3_body">CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, "CrossAware zone monitoring". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn zone monitoring on and off with one button in the app (Start / Stop). “Transport approaching” has its own switch in Settings and works only while monitoring is on.</p>
     </div>
     <div class="feature-card" style="border-color:rgba(139,92,246,0.2);background:linear-gradient(135deg,#0D1424,#150D1F);">
       <div class="feature-icon" style="background:rgba(139,92,246,0.12)">🔊</div>
@@ -1471,7 +1503,7 @@
   <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
     <details class="faq-item" open>
       <summary><h3 data-i18n="faq_q1">What is a personal safety app?</h3></summary>
-      <p data-i18n="faq_a1">A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware does one specific thing: it works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself.</p>
+      <p data-i18n="faq_a1">A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself.</p>
     </details>
     <details class="faq-item" open>
       <summary><h3 data-i18n="faq_q2">What's a good Life360 alternative?</h3></summary>
@@ -1499,7 +1531,7 @@
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q7">Does CrossAware store my location?</h3></summary>
-      <p data-i18n="faq_a7">We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us.</p>
+      <p data-i18n="faq_a7">We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us. If you turn on “Transport approaching”, near transport routes your phone downloads transport data from pieturas.lv; its server sees your IP address and the time of the requests and can infer that you are near some route, but does not receive your coordinates. The feature’s diagnostic log is kept only on your phone for up to 7 days; it has no coordinates, but it can show roughly where you were.</p>
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q8">Is there a version for micromobility fleets?</h3></summary>
@@ -1507,11 +1539,27 @@
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q9">Can I stop alerts while I'm on a bus or in a car?</h3></summary>
-      <p data-i18n="faq_a9">Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter.</p>
+      <p data-i18n="faq_a9">Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter. These modes also apply to “Transport approaching”, which also has its own switch in Settings.</p>
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q10">Can CrossAware miss an alert?</h3></summary>
       <p data-i18n="faq_a10">Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself.</p>
+    </details>
+    <details class="faq-item">
+      <summary><h3 data-i18n="faq_q13">What is “Transport approaching”?</h3></summary>
+      <p data-i18n="faq_a13">A new CrossAware feature, currently in testing and available only to existing testers. It can alert you when a train, tram, trolleybus or bus is approaching, and it works only near transport routes. Tram, trolleybus and bus routes are in Riga. With headphones, your phone shows a notification, vibrates, turns your music down and warns you by voice. Without headphones, you get a notification and vibration, if allowed in the app and on your phone, without voice. The feature is off by default; you turn it on in the app’s Settings.</p>
+    </details>
+    <details class="faq-item">
+      <summary><h3 data-i18n="faq_q14">If there is no alert, is it safe to cross?</h3></summary>
+      <p data-i18n="faq_a14">No. Silence does not mean that nothing is approaching. The data can be delayed, inaccurate or unavailable, and it does not include all vehicles, for example freight trains. If your phone has been far from routes for a long time, the feature may start working too late, so open the app before you set off. “Transport approaching” is an aid only. Before crossing, stop, look both ways, listen and follow signs and signals.</p>
+    </details>
+    <details class="faq-item">
+      <summary><h3 data-i18n="faq_q15">Where does the transport data come from, and can anyone see where I am?</h3></summary>
+      <p data-i18n="faq_a15">Vehicle positions come from publicly available online resources (pieturas.lv). They are compared with your location only on your phone, and your coordinates are not sent. The pieturas.lv server sees your phone’s IP address and the time of the requests, and can infer from this when and for how long you were near some route. We are not affiliated with pieturas.lv or the transport operators. More: <a href="/privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary><h3 data-i18n="faq_q16">How much mobile data and battery does “Transport approaching” use?</h3></summary>
+      <p data-i18n="faq_a16">Near transport routes, about 110 MB of mobile data per hour, and your battery drains faster. When there are no routes nearby, the app does not download transport data. You can turn the feature off in Settings at any time; if a parental PIN is set, only with the PIN.</p>
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q11">What languages is CrossAware in?</h3></summary>
@@ -1593,7 +1641,7 @@
       "name": "What is a personal safety app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware does one specific thing: it works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself."
+        "text": "A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself."
       }
     },
     {
@@ -1649,7 +1697,7 @@
       "name": "Does CrossAware store my location?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us."
+        "text": "We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us. If you turn on “Transport approaching”, near transport routes your phone downloads transport data from pieturas.lv; its server sees your IP address and the time of the requests and can infer that you are near some route, but does not receive your coordinates. The feature’s diagnostic log is kept only on your phone for up to 7 days; it has no coordinates, but it can show roughly where you were."
       }
     },
     {
@@ -1665,7 +1713,7 @@
       "name": "Can I stop alerts while I'm on a bus or in a car?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter."
+        "text": "Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter. These modes also apply to “Transport approaching”, which also has its own switch in Settings."
       }
     },
     {
@@ -1674,6 +1722,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is “Transport approaching”?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new CrossAware feature, currently in testing and available only to existing testers. It can alert you when a train, tram, trolleybus or bus is approaching, and it works only near transport routes. Tram, trolleybus and bus routes are in Riga. With headphones, your phone shows a notification, vibrates, turns your music down and warns you by voice. Without headphones, you get a notification and vibration, if allowed in the app and on your phone, without voice. The feature is off by default; you turn it on in the app’s Settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If there is no alert, is it safe to cross?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Silence does not mean that nothing is approaching. The data can be delayed, inaccurate or unavailable, and it does not include all vehicles, for example freight trains. If your phone has been far from routes for a long time, the feature may start working too late, so open the app before you set off. “Transport approaching” is an aid only. Before crossing, stop, look both ways, listen and follow signs and signals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the transport data come from, and can anyone see where I am?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vehicle positions come from publicly available online resources (pieturas.lv). They are compared with your location only on your phone, and your coordinates are not sent. The pieturas.lv server sees your phone’s IP address and the time of the requests, and can infer from this when and for how long you were near some route. We are not affiliated with pieturas.lv or the transport operators. More: Privacy Policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much mobile data and battery does “Transport approaching” use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Near transport routes, about 110 MB of mobile data per hour, and your battery drains faster. When there are no routes nearby, the app does not download transport data. You can turn the feature off in Settings at any time; if a parental PIN is set, only with the PIN."
       }
     },
     {
@@ -1806,7 +1886,7 @@
       supported_by: "Participant · <a href=\"https://www.urbanmobility.io\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Urban Mobility Incubator 2026</a>, supported by EIT Urban Mobility",
       footer_terms: "Terms",
       faq_q1: 'What is a personal safety app?',
-      faq_a1: "A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware does one specific thing: it works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself.",
+      faq_a1: "A personal safety app is software for everyday risks, such as walking, cycling or commuting. CrossAware works in the background and lowers your media volume near mapped danger zones, so you can hear approaching trains and traffic better. It is an aid, not a guarantee: alerts can be late or missed, so always look and listen yourself.",
       faq_q2: 'What\'s a good Life360 alternative?',
       faq_a2: "If you're looking to replace Life360's family location sharing, CrossAware isn't that. CrossAware does something different: it automatically lowers your media volume and gives a short voice alert as you approach a danger zone, so you can hear trains and traffic. You can use it on its own or alongside Life360 or a similar app.",
       faq_q3: 'Is CrossAware a GPS tracker for my teenager?',
@@ -1820,13 +1900,21 @@
       faq_q6: "Is CrossAware available on iPhone?",
       faq_a6: "Not as a public app yet. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. The Android beta is running with testers in Riga.",
       faq_q7: "Does CrossAware store my location?",
-      faq_a7: "We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us.",
+      faq_a7: "We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us. If you turn on “Transport approaching”, near transport routes your phone downloads transport data from pieturas.lv; its server sees your IP address and the time of the requests and can infer that you are near some route, but does not receive your coordinates. The feature’s diagnostic log is kept only on your phone for up to 7 days; it has no coordinates, but it can show roughly where you were.",
       faq_q8: "Is there a version for micromobility fleets?",
       faq_a8: "Yes, as a separate product. Pause & Pass is made by the same company, SIA \"DAGAR\", for scooter- and bike-share operators. It uses the same public danger-zone map as CrossAware, built from OpenStreetMap; the map holds places only, with no personal data. Your CrossAware account, location and zone-event history are not used for Pause & Pass and are not shared with any operator. CrossAware remains an app for pedestrians and cyclists, free during the Android beta.",
       faq_q9: "Can I stop alerts while I'm on a bus or in a car?",
-      faq_a9: "Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter.",
+      faq_a9: "Yes, that is what movement modes are for. In the app you choose whether you get alerts when walking, on a bike or scooter, or in a vehicle; Vehicle is off by default. CrossAware estimates how you move on your phone from GPS speed and, if allowed, motion recognition. This can be wrong: if it is unclear, modes do not silence alerts, so you may still get an alert in a slow bus or car. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter. These modes also apply to “Transport approaching”, which also has its own switch in Settings.",
       faq_q10: "Can CrossAware miss an alert?",
       faq_a10: "Yes. CrossAware is an aid, not a guarantee: alerts can be late or missed, for example when GPS is inaccurate, location or notifications are turned off, the app has been force stopped in Android settings or, on some phones, closed from recent apps, battery saving restricts the app in the background, or a place is not in our danger-zone map. Always look and listen yourself.",
+      faq_q13: "What is “Transport approaching”?",
+      faq_a13: "A new CrossAware feature, currently in testing and available only to existing testers. It can alert you when a train, tram, trolleybus or bus is approaching, and it works only near transport routes. Tram, trolleybus and bus routes are in Riga. With headphones, your phone shows a notification, vibrates, turns your music down and warns you by voice. Without headphones, you get a notification and vibration, if allowed in the app and on your phone, without voice. The feature is off by default; you turn it on in the app’s Settings.",
+      faq_q14: "If there is no alert, is it safe to cross?",
+      faq_a14: "No. Silence does not mean that nothing is approaching. The data can be delayed, inaccurate or unavailable, and it does not include all vehicles, for example freight trains. If your phone has been far from routes for a long time, the feature may start working too late, so open the app before you set off. “Transport approaching” is an aid only. Before crossing, stop, look both ways, listen and follow signs and signals.",
+      faq_q15: "Where does the transport data come from, and can anyone see where I am?",
+      faq_a15: "Vehicle positions come from publicly available online resources (pieturas.lv). They are compared with your location only on your phone, and your coordinates are not sent. The pieturas.lv server sees your phone’s IP address and the time of the requests, and can infer from this when and for how long you were near some route. We are not affiliated with pieturas.lv or the transport operators. More: <a href=\"/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privacy Policy</a>.",
+      faq_q16: "How much mobile data and battery does “Transport approaching” use?",
+      faq_a16: "Near transport routes, about 110 MB of mobile data per hour, and your battery drains faster. When there are no routes nearby, the app does not download transport data. You can turn the feature off in Settings at any time; if a parental PIN is set, only with the PIN.",
       faq_q11: "What languages is CrossAware in?",
       faq_a11: "Latvian and English. The whole app, its notifications and the spoken warning use the language you choose in the app. In Latvian the voice says \"Uzmanību!\" if a Latvian voice is installed on your phone, otherwise \"Be aware!\" in English.",
       footer_pp: "For micromobility operators: Pause & Pass →",
@@ -1882,6 +1970,17 @@
       howto_fallback: "Download the video (MP4, 7.8 MB)",
       howto_text_label: "Text version of the video",
       howto_desc: "Get started with CrossAware. 1. Join the beta and install the app (hello@crossaware.com). 2. Create an account with your email. 3. Allow location, all the time, so alerts also work in the background. 4. Allow notifications. 5. Choose how you move: walking, bike or scooter. You’re set. Alerts are on. Always look and listen.",
+      tr_label: "New feature · currently in testing",
+      tr_h2: "Transport approaching",
+      tr_lead: "CrossAware can alert you when a train, tram, trolleybus or bus is approaching. For now, the feature is available only to existing testers, and we are still checking how it works on the street.",
+      tr_warn: "An aid only. An alert can be late or may not come at all. Silence does not mean that nothing is approaching. Always look and listen yourself.",
+      tr_p1: "It works near transport routes and is built to be used with the phone locked in your pocket too. Tram, trolleybus and bus routes are in Riga.",
+      tr_p2: "With headphones: a notification, vibration, quieter music and a voice. Without headphones: a notification and vibration, if allowed in the app and on your phone.",
+      tr_p3: "Off by default; you turn it on in the app’s Settings. Near routes it uses about 110 MB of mobile data per hour and more battery.",
+      tr_video_note: "Illustrative animation. Music and sound effects, no speech: a tone stands in for the app’s voice. The on-screen text is in English.",
+      tr_video_fallback: "Download the video (MP4, 3.1 MB)",
+      tr_video_text_label: "Text version of the video",
+      tr_video_desc: "With headphones on, it is easy to miss the city around you. Currently in testing. Transport approaching. A new CrossAware feature. Illustrative. Approaching: tram. “Be aware!” With headphones: a notification, vibration, quieter music and a voice. Illustrative. Approaching: tram. Without headphones: a notification and vibration. An aid only. Silence does not mean that nothing is approaching. Always look and listen yourself. CrossAware. Currently in testing. Existing testers only.",
       video_desc: "Headphones on, it’s easy to miss the city around you. CrossAware warns you near mapped crossings. With headphones, your audio gets quieter and a voice says “Be aware!”. Without headphones, a notification, without voice. Android beta, iPhone by invitation. Zones in Riga. An extra heads-up in the city. Always look and listen. Join the beta: hello@crossaware.com.",
       sound_label: 'What Gets Controlled',
       sound_h2a: "All your media audio,",
@@ -1909,7 +2008,7 @@
       feat2_title: "Movement modes",
       feat2_body: "Choose the modes you want alerts in: Walking, Bike or scooter, Vehicle. Vehicle is off by default. Going faster than 35 km/h for over 30 seconds counts as Vehicle, also on a bike or scooter. Speed readings and motion activity stay on your phone, without coordinates, and are not sent to us.",
       feat3_title: "Works in the Background",
-      feat3_body: "CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, \"CrossAware zone monitoring\". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn it on and off with one button in the app (Start / Stop).",
+      feat3_body: "CrossAware uses your location in the background, also when the app is not open or the screen is off, to warn you near danger zones; while zone monitoring is on, Android shows a persistent notification, \"CrossAware zone monitoring\". Alerts can also work after you swipe the app away from your recent apps, though not on every phone. They stop if you force stop the app in Android settings, until you open it again, and battery saving on some phones can delay or stop them. After restarting your phone, open CrossAware once. You turn zone monitoring on and off with one button in the app (Start / Stop). “Transport approaching” has its own switch in Settings and works only while monitoring is on.",
       feat7_title: "Spoken warning",
       feat7_body: "A short spoken warning and a notification, so you don't need to look at the screen. You hear \"Uzmanību!\" if the app is set to Latvian and your phone has a Latvian voice installed, otherwise \"Be aware!\" in English.",
       feat8_title: "Latvian or English",
@@ -1960,7 +2059,7 @@
       supported_by: "Dalībnieks · <a href=\"https://www.urbanmobility.io\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Urban Mobility Incubator 2026</a>, ko atbalsta EIT Urban Mobility",
       footer_terms: "Noteikumi",
       faq_q1: 'Kas ir personīgās drošības lietotne?',
-      faq_a1: "Personīgās drošības lietotne ir programmatūra ikdienas riskiem, piemēram, ejot kājām, braucot ar velosipēdu vai pārvietojoties pa pilsētu. CrossAware dara vienu konkrētu lietu: tā darbojas fonā un pie kartē atzīmētajām bīstamajām zonām samazina multivides skaļumu, lai tu labāk sadzirdētu tuvojošos vilcienus un satiksmi. Tā ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt, tāpēc vienmēr skaties un klausies.",
+      faq_a1: "Personīgās drošības lietotne ir programmatūra ikdienas riskiem, piemēram, ejot kājām, braucot ar velosipēdu vai pārvietojoties pa pilsētu. CrossAware darbojas fonā un pie kartē atzīmētajām bīstamajām zonām samazina multivides skaļumu, lai tu labāk sadzirdētu tuvojošos vilcienus un satiksmi. Tā ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt, tāpēc vienmēr skaties un klausies.",
       faq_q2: 'Kāda ir laba Life360 alternatīva?',
       faq_a2: "Ja meklē, ar ko aizstāt Life360 ģimenes atrašanās vietas kopīgošanu, CrossAware nav tāda. CrossAware dara ko citu: tas automātiski samazina multivides skaļumu un dod īsu balss brīdinājumu, tuvojoties bīstamai zonai, lai tu dzirdētu vilcienus un satiksmi. To var lietot atsevišķi vai kopā ar Life360 vai līdzīgu lietotni.",
       faq_q3: "Vai CrossAware ir GPS izsekotājs pusaudzim?",
@@ -1974,13 +2073,21 @@
       faq_q6: "Vai CrossAware ir pieejama iPhone ierīcēm?",
       faq_a6: "Publiski vēl nav. CrossAware jau var testēt arī iOS: piesakies, un mēs tevi uzaicināsim caur TestFlight. Android beta versiju Rīgā jau lieto testētāji.",
       faq_q7: "Vai CrossAware glabā manu atrašanās vietu?",
-      faq_a7: "Mēs neglabājam tavas koordinātas vai maršrutu. Tava atrašanās vieta tiek salīdzināta ar bīstamajām zonām tavā tālrunī; tavas koordinātas netiek sūtītas uz mūsu serveriem. Kad ieej bīstamā zonā vai izej no tās, tavā kontā uz 90 dienām saglabājam zonu un laiku, pēc tam to dzēšam. Šo vēsturi lietotnē vari eksportēt vai dzēst. Šo vēsturi izmantojam arī vispārējai statistikai, piemēram, brīdinājumu skaitam katrā zonā, saglabājot tikai kopsummas. Lai piemērotu tevis izvēlētos pārvietošanās režīmus, lietotne tavā tālrunī glabā ātruma mērījumus par apmēram pēdējo minūti (ātrums un laiks, bez koordinātām); mums tie netiek sūtīti.",
+      faq_a7: "Mēs neglabājam tavas koordinātas vai maršrutu. Tava atrašanās vieta tiek salīdzināta ar bīstamajām zonām tavā tālrunī; tavas koordinātas netiek sūtītas uz mūsu serveriem. Kad ieej bīstamā zonā vai izej no tās, tavā kontā uz 90 dienām saglabājam zonu un laiku, pēc tam to dzēšam. Šo vēsturi lietotnē vari eksportēt vai dzēst. Šo vēsturi izmantojam arī vispārējai statistikai, piemēram, brīdinājumu skaitam katrā zonā, saglabājot tikai kopsummas. Lai piemērotu tevis izvēlētos pārvietošanās režīmus, lietotne tavā tālrunī glabā ātruma mērījumus par apmēram pēdējo minūti (ātrums un laiks, bez koordinātām); mums tie netiek sūtīti. Ja ieslēdz „Tuvojas transports”, tālrunis pie transporta maršrutiem lejupielādē transporta datus no pieturas.lv; tās serveris redz tavu IP adresi un pieprasījumu laiku un var secināt, ka esi pie kāda maršruta, bet koordinātas nesaņem. Funkcijas diagnostikas žurnāls līdz 7 dienām glabājas tikai tavā tālrunī; koordinātu tajā nav, bet pēc tā var aptuveni noteikt, kur tu biji.",
       faq_q8: "Vai ir versija mikromobilitātes flotēm?",
       faq_a8: "Jā, kā atsevišķs produkts. Pause & Pass veido tas pats uzņēmums, SIA „DAGAR”, skrejriteņu un velosipēdu koplietošanas operatoriem. Tas izmanto to pašu publisko bīstamo zonu karti, ko CrossAware: tā veidota no OpenStreetMap datiem un satur tikai vietas, bez personas datiem. Tavs CrossAware konts, atrašanās vieta un zonu notikumu vēsture netiek izmantoti Pause & Pass vajadzībām un netiek nodoti nevienam operatoram. CrossAware paliek lietotne gājējiem un velosipēdistiem, un Android beta laikā tā ir bez maksas.",
       faq_q9: "Vai varu izslēgt brīdinājumus, kad braucu autobusā vai auto?",
-      faq_a9: "Jā, tam ir paredzēti pārvietošanās režīmi. Lietotnē izvēlies, kad saņemt brīdinājumus: ejot kājām, braucot ar riteni vai skrejriteni, braucot transportlīdzeklī. Režīms „Transportlīdzeklis” pēc noklusējuma ir izslēgts. CrossAware tavā tālrunī nosaka, kā tu pārvietojies, pēc GPS ātruma un, ja atļauts, kustību atpazīšanas. Tas var kļūdīties: ja tas nav skaidrs, režīmi brīdinājumus neapklusina, tāpēc lēni braucošā autobusā vai auto brīdinājums var pienākt. Ja ilgāk par 30 s brauc ātrāk par 35 km/h, tas skaitās „Transportlīdzeklis”, arī ar riteni vai skrejriteni.",
+      faq_a9: "Jā, tam ir paredzēti pārvietošanās režīmi. Lietotnē izvēlies, kad saņemt brīdinājumus: ejot kājām, braucot ar riteni vai skrejriteni, braucot transportlīdzeklī. Režīms „Transportlīdzeklis” pēc noklusējuma ir izslēgts. CrossAware tavā tālrunī nosaka, kā tu pārvietojies, pēc GPS ātruma un, ja atļauts, kustību atpazīšanas. Tas var kļūdīties: ja tas nav skaidrs, režīmi brīdinājumus neapklusina, tāpēc lēni braucošā autobusā vai auto brīdinājums var pienākt. Ja ilgāk par 30 s brauc ātrāk par 35 km/h, tas skaitās „Transportlīdzeklis”, arī ar riteni vai skrejriteni. Šie režīmi attiecas arī uz funkciju „Tuvojas transports”; tai iestatījumos ir arī savs slēdzis.",
       faq_q10: "Vai CrossAware var nebrīdināt?",
       faq_a10: "Jā. CrossAware ir palīglīdzeklis, nevis garantija: brīdinājumi var kavēties vai nepienākt, piemēram, ja GPS ir neprecīzs, atrašanās vieta vai paziņojumi ir izslēgti, lietotne Android iestatījumos ir piespiedu kārtā apturēta vai dažos tālruņos aizvērta no nesen lietoto saraksta, akumulatora taupīšana ierobežo lietotni fonā vai vietas nav mūsu bīstamo zonu kartē. Vienmēr skaties un klausies.",
+      faq_q13: "Kas ir „Tuvojas transports”?",
+      faq_a13: "Jauna CrossAware funkcija, pašlaik testā un pieejama tikai esošajiem testētājiem. Tā var brīdināt, kad tuvojas vilciens, tramvajs, trolejbuss vai autobuss, un darbojas tikai pie transporta maršrutiem. Tramvaja, trolejbusa un autobusa maršruti ir Rīgā. Ar austiņām tālrunis parāda paziņojumu, vibrē, pieklusina mūziku un brīdina ar balsi. Bez austiņām ir paziņojums un vibrācija, ja tie ir atļauti lietotnē un tālrunī, bez balss. Funkcija pēc noklusējuma ir izslēgta; to ieslēdz lietotnes iestatījumos.",
+      faq_q14: "Ja brīdinājuma nav, vai var droši šķērsot?",
+      faq_a14: "Nē. Klusums nenozīmē, ka nekas netuvojas. Dati var kavēties, būt neprecīzi vai nebūt pieejami, un tajos nav visu transportlīdzekļu, piemēram, kravas vilcienu. Ja tālrunis ilgi bijis tālu no maršrutiem, funkcija var sākt darboties par vēlu, tāpēc pirms gājiena atver lietotni. „Tuvojas transports” ir tikai palīglīdzeklis. Pirms šķērsošanas apstājies, paskaties abos virzienos, klausies un ievēro zīmes un signālus.",
+      faq_q15: "No kurienes ir transporta dati, un vai kāds redz, kur es esmu?",
+      faq_a15: "Transportlīdzekļu atrašanās vietas ir no publiski pieejamiem interneta resursiem (pieturas.lv). Ar tavu atrašanās vietu tās salīdzina tikai tavā tālrunī, un tavas koordinātas netiek sūtītas. Pieturas.lv serveris redz tava tālruņa IP adresi un pieprasījumu laiku, un no tā var secināt, kad un cik ilgi esi bijis kāda maršruta tuvumā. Ne ar pieturas.lv, ne ar pārvadātājiem neesam saistīti. Vairāk: <a href=\"/lv/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privātuma politika</a>.",
+      faq_q16: "Cik mobilo datu un akumulatora patērē „Tuvojas transports”?",
+      faq_a16: "Pie transporta maršrutiem ap 110 MB mobilo datu stundā, un akumulators izlādējas ātrāk. Kad tuvumā nav maršrutu, lietotne transporta datus nelejupielādē. Funkciju jebkurā laikā vari izslēgt iestatījumos; ja ir iestatīts vecāku PIN, tikai ar PIN.",
       faq_q11: "Kādās valodās ir CrossAware?",
       faq_a11: "Latviešu un angļu valodā. Visa lietotne, tās paziņojumi un balss brīdinājums ir lietotnē izvēlētajā valodā. Latviešu valodā balss saka „Uzmanību!”, ja tālrunī ir uzstādīta latviešu balss, citādi „Be aware!” angliski.",
       footer_pp: "Mikromobilitātes operatoriem: Pause & Pass →",
@@ -2036,6 +2143,17 @@
       howto_fallback: "Lejupielādēt video (MP4, 7,9 MB)",
       howto_text_label: "Video teksts latviski",
       howto_desc: "Kā sākt lietot CrossAware. 1. Piesakies beta testam, instalē lietotni (hello@crossaware.com). 2. Izveido kontu ar savu e-pastu. 3. Atrašanās vieta: „Atļaut vienmēr”, lai brīdinājumi darbotos arī fonā. 4. Atļauj paziņojumus. 5. Izvēlies, kā pārvietojies: kājām, ar riteni vai skrejriteni. Darīts. Brīdinājumi ieslēgti. Vienmēr skaties un klausies.",
+      tr_label: "Jauna funkcija · pašlaik testā",
+      tr_h2: "Tuvojas transports",
+      tr_lead: "CrossAware var brīdināt, kad tuvojas vilciens, tramvajs, trolejbuss vai autobuss. Funkcija pagaidām ir pieejama tikai esošajiem testētājiem, un mēs vēl pārbaudām, kā tā darbojas uz ielas.",
+      tr_warn: "Palīglīdzeklis. Brīdinājums var kavēties vai nepienākt. Klusums nenozīmē, ka nekas netuvojas. Vienmēr skaties un klausies pats.",
+      tr_p1: "Darbojas pie transporta maršrutiem un ir veidota lietošanai arī ar bloķētu tālruni kabatā. Tramvaja, trolejbusa un autobusa maršruti ir Rīgā.",
+      tr_p2: "Ar austiņām: paziņojums, vibrācija, klusāka mūzika un balss. Bez austiņām: paziņojums un vibrācija, ja tie ir atļauti lietotnē un tālrunī.",
+      tr_p3: "Pēc noklusējuma izslēgta; to ieslēdz lietotnes iestatījumos. Pie maršrutiem tā patērē ap 110 MB mobilo datu stundā un vairāk akumulatora.",
+      tr_video_note: "Ilustratīva animācija. Mūzika un skaņas efekti, bez runas: lietotnes balss vietā skan signāls. Teksts ekrānā latviski.",
+      tr_video_fallback: "Lejupielādēt video (MP4, 2,9 MB)",
+      tr_video_text_label: "Video teksts latviski",
+      tr_video_desc: "Ar austiņām pilsētu viegli nesadzirdēt. Pašlaik testā. Tuvojas transports. Jauna CrossAware funkcija. Ilustratīvs attēls. Tuvojas tramvajs. „Uzmanību!” Ar austiņām: paziņojums, vibrācija, klusāka mūzika un balss. Ilustratīvs attēls. Tuvojas tramvajs. Bez austiņām: paziņojums un vibrācija. Palīglīdzeklis. Klusums nenozīmē, ka nekas netuvojas. Vienmēr skaties un klausies pats. CrossAware. Pašlaik testā. Tikai esošajiem testētājiem.",
       video_desc: "Austiņas ausīs. Viegli nesadzirdēt, kas notiek apkārt. CrossAware brīdina pie kartētām šķērsošanas vietām. Ar austiņām skaņa kļūst klusāka, un balss saka „Be aware!”. Bez austiņām: paziņojums bez balss. Android beta, iPhone ar uzaicinājumu. Zonas Rīgā. Papildu brīdinājums pilsētā. Vienmēr skaties un klausies. Pieteikties beta testam: hello@crossaware.com. Sadzirdi. Šķērso. Turpini.",
       sound_label: 'Kas tiek kontrolēts',
       sound_h2a: "Visa tava multivides skaņa,",
@@ -2063,7 +2181,7 @@
       feat2_title: "Pārvietošanās režīmi",
       feat2_body: "Izvēlies režīmus, kuros saņemt brīdinājumus: „Iešana kājām”, „Ritenis / skrejritenis”, „Transportlīdzeklis”. Režīms „Transportlīdzeklis” pēc noklusējuma ir izslēgts. Ja ilgāk par 30 s brauc ātrāk par 35 km/h, tas skaitās „Transportlīdzeklis”, arī ar riteni vai skrejriteni. Ātruma mērījumi un kustību aktivitāte paliek tavā tālrunī, bez koordinātām, un mums netiek sūtīti.",
       feat3_title: "Darbojas fonā",
-      feat3_body: "CrossAware izmanto atrašanās vietu fonā, arī tad, kad lietotne nav atvērta vai ekrāns ir izslēgts, lai brīdinātu tevi pie bīstamajām zonām; kamēr darbojas zonu uzraudzība, Android rāda pastāvīgu paziņojumu „CrossAware zonu uzraudzība”. Brīdinājumi var darboties arī tad, ja lietotni aizver, pavelkot to prom no nesen lietoto lietotņu saraksta, taču ne katrā tālrunī. Tie apstājas, ja Android iestatījumos lietotni piespiedu kārtā aptur (Force stop), līdz to atkal atver, un dažos tālruņos akumulatora taupīšana tos var aizkavēt vai apturēt. Pēc tālruņa restartēšanas vienreiz atver CrossAware. To ieslēdz un izslēdz ar vienu pogu lietotnē („Sākt” / „Apturēt”).",
+      feat3_body: "CrossAware izmanto atrašanās vietu fonā, arī tad, kad lietotne nav atvērta vai ekrāns ir izslēgts, lai brīdinātu tevi pie bīstamajām zonām; kamēr darbojas zonu uzraudzība, Android rāda pastāvīgu paziņojumu „CrossAware zonu uzraudzība”. Brīdinājumi var darboties arī tad, ja lietotni aizver, pavelkot to prom no nesen lietoto lietotņu saraksta, taču ne katrā tālrunī. Tie apstājas, ja Android iestatījumos lietotni piespiedu kārtā aptur (Force stop), līdz to atkal atver, un dažos tālruņos akumulatora taupīšana tos var aizkavēt vai apturēt. Pēc tālruņa restartēšanas vienreiz atver CrossAware. Zonu uzraudzību ieslēdz un izslēdz ar vienu pogu lietotnē („Sākt” / „Apturēt”). Funkcijai „Tuvojas transports” iestatījumos ir savs slēdzis, un tā darbojas tikai, kamēr uzraudzība ir ieslēgta.",
       feat7_title: "Balss brīdinājums",
       feat7_body: "Īss balss brīdinājums un paziņojums, lai uz ekrānu nebūtu jāskatās. Ja lietotne ir latviešu valodā un tālrunī ir uzstādīta latviešu balss, tu dzirdi „Uzmanību!”, citādi „Be aware!” angliski.",
       feat8_title: "Latviešu vai angļu valodā",
@@ -2138,6 +2256,10 @@
     howtoVideo: {
       en: { src: 'media/crossaware-howto-en-audio.mp4', poster: 'media/crossaware-howto-poster.jpg' },
       lv: { src: 'media/crossaware-howto-lv-audio.mp4', poster: 'media/crossaware-howto-lv-poster.jpg' }
+    },
+    transportVideo: {
+      en: { src: 'media/crossaware-transport-en-audio.mp4', poster: 'media/crossaware-transport-en-poster.jpg', captions: 'media/crossaware-transport-en.vtt' },
+      lv: { src: 'media/crossaware-transport-lv-audio.mp4', poster: 'media/crossaware-transport-lv-poster.jpg', captions: 'media/crossaware-transport-lv.vtt' }
     }
   };
 
@@ -2151,6 +2273,12 @@
       source.setAttribute('src', f.src);
       v.querySelector('a').setAttribute('href', f.src);
       v.setAttribute('poster', f.poster);
+      const track = v.querySelector('track');
+      if (track && f.captions) {
+        track.src = f.captions;
+        track.srclang = lang;
+        track.label = lang === 'lv' ? 'Latviešu' : 'English';
+      }
       v.lang = lang;
       v.load();
     });
