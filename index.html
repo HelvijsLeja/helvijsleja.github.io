@@ -1054,6 +1054,23 @@
     animation: pulse-dot 1.5s ease-in-out infinite;
   }
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#000;padding:11px 16px;border-radius:6px;font-weight:600}.skip-link:focus{left:8px}
+  /* Phones: sign-up form right under the headline; intro text moves below it; one-row header at the top */
+  @media (max-width: 600px) {
+    .hero { padding-top: 84px; }
+    .hero-grid { gap: 0; }
+    .hero-copy { display: contents; }
+    .hero-badge { order: 1; justify-self: start; margin-bottom: 16px; }
+    .hero-grid h1 { order: 2; margin-bottom: 20px; }
+    .hero-join { order: 3; margin-top: 0; }
+    .hero-grid .hero-sub { order: 4; margin-top: 24px; }
+    .hero-visual { order: 5; margin-top: 32px; }
+    .hero-join .platform-badges, .hero-join .beta-open { display: none; }
+    .hero-join .join-title { margin-bottom: 12px; }
+    nav .nav-cta { display: none; }
+    nav.show-cta .nav-cta { display: block; }
+    #waitlist { scroll-margin-top: 130px; }
+  }
+  @media (max-width: 360px) { #waitlist { scroll-margin-top: 170px; } }
 </style>
 </head>
 <body>
@@ -2248,5 +2265,15 @@
   window.addEventListener('hashchange', checkPrivacyHash);
 </script>
 
+<script>
+/* Phones: the header "Join" button appears once the sign-up form has scrolled out of view */
+(function () {
+  var nav = document.querySelector('nav'), form = document.getElementById('waitlist');
+  if (!nav || !form) return;
+  function upd() { nav.classList.toggle('show-cta', form.getBoundingClientRect().bottom < 0); }
+  addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+</script>
 </body>
 </html>
