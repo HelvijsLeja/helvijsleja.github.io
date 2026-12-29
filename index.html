@@ -1051,12 +1051,12 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
-  .reveal.visible {
+  .js .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -1132,7 +1132,10 @@
     #waitlist { scroll-margin-top: 130px; }
   }
   @media (max-width: 360px) { #waitlist { scroll-margin-top: 170px; } }
+  /* 320px: keep the header on one row so it does not cover the beta label */
+  @media (max-width: 340px) { nav { padding-inline: 12px; } nav .logo { font-size: 16px; gap: 6px; } nav .lang-btn { padding-inline: 13px; } }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
