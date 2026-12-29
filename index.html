@@ -1074,6 +1074,7 @@
   /* Section label lands about 24px below the fixed header; sections have 100px of their own top padding */
   #howto, #transport { scroll-margin-top: calc(var(--nav-h, 92px) + 24px - 100px); }
   @media (min-width: 901px) { .hero-visual { margin-top: 128px; } } /* 72px + the pill */
+  @media (min-width: 821px) { #waitlist { scroll-margin-top: 116px; } } /* 92px header + 24px: keeps the waiting notice visible */
   /* Tablet and phone: links on their own row */
   @media (max-width: 820px) {
     :root { --nav-h: 134px; }
