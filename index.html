@@ -24,6 +24,21 @@
 <meta name="twitter:title" content="CrossAware — Safety App for Pedestrians &amp; Cyclists"/>
 <meta name="twitter:description" content="CrossAware turns your music down near dangerous junctions, crossings and rail tracks, right where it matters most."/>
 <meta name="twitter:image" content="https://crossaware.com/og-image.png"/>
+<!-- Language before first paint: ?lang=lv|en, then the browser languages, then EN. Nothing is stored on the device. -->
+<script>
+  (() => {
+    const known = ['lv', 'en'];
+    const asked = new URLSearchParams(location.search).get('lang');
+    const browser = (navigator.languages || []).map(l => l.toLowerCase().split('-')[0]).find(l => known.includes(l));
+    const root = document.documentElement;
+    root.lang = known.includes(asked) ? asked : browser || 'en';
+    if (root.lang === 'lv') {
+      root.classList.add('lang-wait'); // hides the English markup until setLang('lv') has run
+      document.addEventListener('DOMContentLoaded', () => root.classList.remove('lang-wait')); // also if that script fails
+    }
+  })();
+</script>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -45,6 +60,7 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html { scroll-behavior: smooth; }
+  .lang-wait body > * { visibility: hidden; }
 
   body {
     background: var(--dark);
@@ -1129,8 +1145,8 @@
   </div>
   <div class="nav-right">
     <div class="lang-switcher">
-      <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="langLV" onclick="setLang('lv')">LV</button>
+      <button class="lang-btn active" id="langEN" onclick="chooseLang('en')">EN</button>
+      <button class="lang-btn" id="langLV" onclick="chooseLang('lv')">LV</button>
     </div>
     <div class="nav-links">
       <a href="#howto" data-i18n="nav_howto">How to</a>
@@ -1208,7 +1224,7 @@
   <!-- Explainer video (self-hosted, music + sound effects). Autoplays muted only without prefers-reduced-motion / Save-Data (see script) -->
   <div class="hero-visual">
   <figure class="hero-video">
-    <video id="heroVideo" controls muted loop playsinline preload="metadata" lang="en" width="1920" height="1080" poster="media/crossaware-explainer-poster.jpg" aria-describedby="videoDesc">
+    <video id="heroVideo" controls muted loop playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-explainer-poster.jpg" aria-describedby="videoDesc">
       <source src="media/crossaware-explainer-en-audio.mp4" type="video/mp4"/>
       <a href="media/crossaware-explainer-en-audio.mp4" data-i18n="video_fallback">Download the video (MP4, 6.3 MB)</a>
     </video>
@@ -2302,6 +2318,17 @@
 
   }
 
+  // EN/LV buttons: the choice is kept in the address only (no cookies or storage)
+  function chooseLang(lang) {
+    if (lang !== currentLang) {
+      setLang(lang);
+      document.getElementById('heroVideo').dispatchEvent(new Event('langchosen'));
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', url);
+  }
+
   // ── Videos: file, poster and lang per language (EN is the default markup) ─
   const videoFiles = {
     heroVideo: {
@@ -2337,7 +2364,6 @@
       }
       v.lang = lang;
       // Setting src (unlike load()) respects preload="none": nothing downloads until play
-      v.preload = 'none';
       v.src = f.src;
       if (resumeAt !== null) {
         v.currentTime = resumeAt;
@@ -2398,6 +2424,9 @@
     });
   }
 
+  // Opening language, picked in <head>
+  if (document.documentElement.lang === 'lv') setLang('lv');
+
   // ── Scroll reveal ──────────────────────────────────────────────────────────
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -2426,7 +2455,7 @@
     }
     v.addEventListener('pause', () => { if (ours) ours = false; else userPaused = true; });
     v.addEventListener('play', () => { userPaused = false; });
-    v.addEventListener('emptied', () => { userPaused = true; }); // language switched: wait for the visitor to press play
+    v.addEventListener('langchosen', () => { userPaused = true; }); // language switched: wait for the visitor to press play
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
     reduce.addEventListener('change', sync);
   })();
@@ -2449,7 +2478,7 @@
   // Old #privacy links (e.g. from Play Store) go to the standalone policy
   function checkPrivacyHash() {
     if (window.location.hash === '#privacy') {
-      window.location.replace('/privacy.html');
+      window.location.replace((currentLang === 'lv' ? '/lv' : '') + '/privacy.html');
     }
   }
   checkPrivacyHash();
