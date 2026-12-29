@@ -1068,7 +1068,7 @@
     .hero-join { order: 3; margin-top: 0; }
     .hero-grid .hero-sub { order: 4; margin-top: 24px; }
     .hero-visual { order: 5; margin-top: 32px; }
-    .hero-join .platform-badges, .hero-join .beta-open { display: none; }
+    .hero-join .platform-badges { display: none; }
     .hero-join .join-title { margin-bottom: 12px; }
     nav .nav-cta { display: none; }
     nav.show-cta .nav-cta { display: block; }
@@ -1091,7 +1091,7 @@
       <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
       <button class="lang-btn" id="langLV" onclick="setLang('lv')">LV</button>
     </div>
-    <a href="#waitlist" class="nav-cta" data-i18n="nav_cta">Join the beta</a>
+    <a href="#waitlist" class="nav-cta" data-i18n="nav_cta">Beta sign-up</a>
   </div>
 </nav>
 <main id="main" tabindex="-1">
@@ -1102,7 +1102,7 @@
   <div class="hero-copy">
   <div class="hero-badge">
     <span class="badge-dot"></span>
-    <span data-i18n="hero_badge">Android beta open · iOS testing available · Riga, Latvia</span>
+    <span data-i18n="hero_badge">Android and iOS beta · testing in progress · Riga, Latvia</span>
   </div>
 
   <h1><span data-i18n="hero_h1a">Hear. Cross.</span><br/><em data-i18n="hero_h1b">Carry on.</em><span data-i18n="hero_h1c" class="hero-h1c">Your music gets quieter before the crossing, so you hear what’s coming.</span></h1>
@@ -1113,7 +1113,7 @@
 
   <!-- Join block: centred below both columns on wide screens, stays between copy and video on narrow ones -->
   <div class="hero-join">
-  <p class="join-title"><span data-i18n="cta_h2a">Become a beta tester.</span> <span data-i18n="cta_h2b" class="grad-text">Free while we test.</span></p>
+  <p class="join-title"><span data-i18n="cta_h2a">Sign up to become a beta tester.</span> <span data-i18n="cta_h2b" class="grad-text">Free while we test.</span></p>
   <!-- Platform badges -->
   <div class="platform-badges">
     <div class="platform-badge android-badge">
@@ -1130,7 +1130,7 @@
 
   <div class="hero-signup">
   <div id="waitlist">
-    <p class="beta-open" data-i18n="beta_open">Android beta testing is open. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight.</p>
+    <p class="beta-open" data-i18n="beta_open">You can sign up for the Android and iOS beta. We are not adding new testers right now; we will e-mail you when you can start.</p>
     <form action="https://formspree.io/f/xaqvbzpa" method="POST" class="waitlist-form" style="margin:8px 0 0;" onsubmit="handleSignup(event)" data-success="successMsg">
       <fieldset class="platform-choice">
         <legend data-i18n="platform_legend">Which phone do you want to test on?</legend>
@@ -1153,7 +1153,7 @@
   </div>
   <div class="hero-fine">
     <!-- Legal teksts (v1.9, 2026-12-03): publicēt tikai kopā ar privacy.html / lv/privacy.html v1.9 -->
-    <p class="waitlist-note" data-i18n="waitlist_note">Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA "DAGAR" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). Leave anytime. Under 13? A parent signs up. <a href="/privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a></p>
+    <p class="waitlist-note" data-i18n="waitlist_note">Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA "DAGAR" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). If we do not invite you within 6 months of signing up, we will delete your sign-up. Leave anytime. Under 13? A parent signs up. <a href="/privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a></p>
     <p class="hero-built" data-i18n="hero_built">🇱🇻 Built in Riga</p>
   </div>
   </div>
@@ -1352,7 +1352,7 @@
 
 <!-- How-to video (self-hosted, music + sound effects, no autoplay, starts with sound when played) -->
 <section class="section howto-section" aria-labelledby="howtoTitle">
-  <div class="section-label reveal" style="text-align:center" data-i18n="howto_label">Getting started</div>
+  <div class="section-label reveal" style="text-align:center" data-i18n="howto_label">Getting started · for testers</div>
   <h2 class="reveal" style="text-align:center" id="howtoTitle" data-i18n="howto_h2">Get started in 40 seconds</h2>
   <figure class="howto-video reveal">
     <video id="howtoVideo" controls playsinline preload="none" lang="en" width="1920" height="1080" poster="media/crossaware-howto-poster.jpg" aria-describedby="howtoDesc">
@@ -1450,7 +1450,7 @@
       <div class="timeline-content">
         <div class="timeline-phase" style="color:var(--amber)" data-i18n="rm3_phase">Now — iOS testing</div>
         <h3 data-i18n="rm3_title">iPhone App</h3>
-        <p data-i18n="rm3_body">You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight.</p>
+        <p data-i18n="rm3_body">iOS testing is running with testers via TestFlight. You can sign up; we are not adding new testers right now and will e-mail you when you can start.</p>
         <span class="timeline-tag" style="background:rgba(245,158,11,0.1);color:var(--amber)" data-i18n="rm3_tag">🍎 iOS testing</span>
       </div>
     </div>
@@ -1499,7 +1499,7 @@
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q6">Is CrossAware available on iPhone?</h3></summary>
-      <p data-i18n="faq_a6">Not as a public app yet. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. The Android beta is running with testers in Riga.</p>
+      <p data-i18n="faq_a6">Not as a public app yet. Testers are using the iOS version via TestFlight and the Android beta in Riga. You can sign up; we are not adding new testers right now and will e-mail you when you can start.</p>
     </details>
     <details class="faq-item">
       <summary><h3 data-i18n="faq_q7">Does CrossAware store my location?</h3></summary>
@@ -1573,7 +1573,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free during the beta" },
   "url": "https://crossaware.com/",
   "publisher": { "@id": "https://crossaware.com/#organization" },
-  "description": "CrossAware is an app for pedestrians and cyclists in Riga (Android beta; iPhone testing by invitation). With headphones, it lowers media volume (music, podcasts, video, games) and plays a short spoken warning near mapped railway crossings, tram crossings and dangerous intersections; on Android the volume stays lower until you leave the zone, on iPhone only while the warning speaks. Without headphones, it shows a notification without voice. It is an aid, not a guarantee: alerts can be late or missed. It is not a family-locator app; it can be used alongside apps like Life360.",
+  "description": "CrossAware is an app for pedestrians and cyclists in Riga (Android and iOS beta, testing in progress). With headphones, it lowers media volume (music, podcasts, video, games) and plays a short spoken warning near mapped railway crossings, tram crossings and dangerous intersections; on Android the volume stays lower until you leave the zone, on iPhone only while the warning speaks. Without headphones, it shows a notification without voice. It is an aid, not a guarantee: alerts can be late or missed. It is not a family-locator app; it can be used alongside apps like Life360.",
   "featureList": [
     "With headphones: lowers media volume near mapped danger zones (on Android to about a fifth until you leave the zone; on iPhone while the spoken warning plays)",
     "Without headphones: a notification without voice, on by default; can be turned off in Settings",
@@ -1645,7 +1645,7 @@
       "name": "Is CrossAware available on iPhone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not as a public app yet. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. The Android beta is running with testers in Riga."
+        "text": "Not as a public app yet. Testers are using the iOS version via TestFlight and the Android beta in Riga. You can sign up; we are not adding new testers right now and will e-mail you when you can start."
       }
     },
     {
@@ -1822,7 +1822,7 @@
       faq_q12: "Do I need headphones?",
       faq_a12: "No. With headphones, CrossAware speaks an alert and turns your music down. Without headphones, by default your phone shows a notification with the standard notification sound near a danger zone (on Android it also vibrates), without voice. You can turn this off in Settings; if a parental PIN is set, only with the PIN. If CrossAware notifications are off in your phone settings, you won't get alerts without headphones.",
       faq_q6: "Is CrossAware available on iPhone?",
-      faq_a6: "Not as a public app yet. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight. The Android beta is running with testers in Riga.",
+      faq_a6: "Not as a public app yet. Testers are using the iOS version via TestFlight and the Android beta in Riga. You can sign up; we are not adding new testers right now and will e-mail you when you can start.",
       faq_q7: "Does CrossAware store my location?",
       faq_a7: "We don't store your coordinates or your route. Your location is checked against danger zones on your phone; your coordinates are not sent to our servers. When you enter or leave a danger zone, we save the zone and the time to your account for 90 days, then delete them. You can export or delete this history in the app. We also use this history to count overall statistics, such as alerts per zone, keeping only totals. To apply your movement modes, the app keeps about the last minute of speed readings on your phone (speed and time, no coordinates); they are not sent to us.",
       faq_q8: "Is there a version for micromobility fleets?",
@@ -1834,10 +1834,10 @@
       faq_q11: "What languages is CrossAware in?",
       faq_a11: "Latvian and English. The whole app, its notifications and the spoken warning use the language you choose in the app. In Latvian the voice says \"Uzmanību!\" if a Latvian voice is installed on your phone, otherwise \"Be aware!\" in English.",
       footer_pp: "For micromobility operators: Pause & Pass →",
-      nav_cta: "Join the beta",
-      cta_h2a: "Become a beta tester.",
+      nav_cta: "Beta sign-up",
+      cta_h2a: "Sign up to become a beta tester.",
       cta_h2b: "Free while we test.",
-      hero_badge: "Android beta open · iOS testing available · Riga, Latvia",
+      hero_badge: "Android and iOS beta · testing in progress · Riga, Latvia",
       hero_h1a: "Hear. Cross.",
       hero_h1b: "Carry on.",
       hero_h1c: "Your music gets quieter before the crossing, so you hear what’s coming.",
@@ -1850,15 +1850,15 @@
       platform_legend: "Which phone do you want to test on?",
       platform_error: "Choose at least one: Android or iOS.",
       email_hint: "Android: the e-mail of your Google account. iOS: the e-mail of your Apple Account, where your TestFlight invite will go.",
-      ok_android: "✅ Thanks! Watch your inbox for an Android beta invite.",
-      ok_ios: "✅ Thanks! We will send your TestFlight invite to this e-mail.",
-      ok_both: "✅ Thanks! Watch your inbox: the Android beta invite and the TestFlight invite will come to this e-mail.",
+      ok_android: "✅ Thanks, you are signed up. We are not adding new testers right now; we will e-mail you when you can start testing on Android.",
+      ok_ios: "✅ Thanks, you are signed up. We are not adding new testers right now; we will e-mail you when you can start testing on iOS.",
+      ok_both: "✅ Thanks, you are signed up. We are not adding new testers right now; we will e-mail you when you can start testing on Android and iOS.",
       follow_us: 'Follow us on <a href="https://www.instagram.com/cross_aware/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/profile.php?id=61598006786237" target="_blank" rel="noopener">Facebook</a>.',
       send_error: "Something went wrong. Please try again or email hello@crossaware.com.",
       notify_me: "Sign me up",
-      waitlist_note: "Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA \"DAGAR\" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). Leave anytime. Under 13? A parent signs up. <a href=\"/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privacy Policy</a>", // Legal v1.9 (2026-12-03)
+      waitlist_note: "Use the e-mail of your Google account (Android) or Apple Account (iPhone). SIA \"DAGAR\" will use it only to invite you to the beta you choose: via Google Play (Google receives it for the tester list) or Apple TestFlight (Apple sends the invite and shares crash and usage data from the beta with us). Collected via Formspree (USA). If we do not invite you within 6 months of signing up, we will delete your sign-up. Leave anytime. Under 13? A parent signs up. <a href=\"/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privacy Policy</a>", // Legal v1.9 (2026-12-03)
       hero_built: "🇱🇻 Built in Riga",
-      beta_open: "Android beta testing is open. You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight.",
+      beta_open: "You can sign up for the Android and iOS beta. We are not adding new testers right now; we will e-mail you when you can start.",
       scroll_hint: 'Scroll to learn more',
       problem_label: 'The Problem',
       problem_stat_a: "of 116 recorded crashes with pedestrians wearing headphones involved a train",
@@ -1880,7 +1880,7 @@
       video_note: "Music and sound effects, no speech; the on-screen text is in English.",
       video_fallback: "Download the video (MP4, 6.3 MB)",
       video_text_label: "Text version of the video",
-      howto_label: "Getting started",
+      howto_label: "Getting started · for testers",
       howto_h2: "Get started in 40 seconds",
       howto_note: "Music and sound effects, no speech; the on-screen text and app screens are in English.",
       howto_fallback: "Download the video (MP4, 7.8 MB)",
@@ -1927,7 +1927,7 @@
       rm2_tag: "🤖 Android beta",
       rm3_phase: 'Now — iOS testing',
       rm3_title: 'iPhone App',
-      rm3_body: "You can already test CrossAware on iOS too: sign up and we will invite you via TestFlight.",
+      rm3_body: "iOS testing is running with testers via TestFlight. You can sign up; we are not adding new testers right now and will e-mail you when you can start.",
       rm3_tag: "🍎 iOS testing",
       rm4_phase: 'Phase 3 — Growth',
       rm4_title: "Later: more cities and parent features",
@@ -1976,7 +1976,7 @@
       faq_q12: "Vai man vajag austiņas?",
       faq_a12: "Nē. Ar austiņām CrossAware brīdina ar balsi un pieklusina mūziku. Bez austiņām pēc noklusējuma tālrunis pie bīstamās zonas parāda paziņojumu ar sistēmas paziņojuma skaņu (Android arī vibrē), bez balss. Iestatījumos to var izslēgt; ja ir iestatīts vecāku PIN, tikai ar PIN. Ja CrossAware paziņojumi tālruņa iestatījumos ir izslēgti, bez austiņām brīdinājumi nepienāks.",
       faq_q6: "Vai CrossAware ir pieejama iPhone ierīcēm?",
-      faq_a6: "Publiski vēl nav. CrossAware jau var testēt arī iOS: piesakies, un mēs tevi uzaicināsim caur TestFlight. Android beta versiju Rīgā jau lieto testētāji.",
+      faq_a6: "Publiski vēl nav. iOS versiju caur TestFlight un Android beta versiju Rīgā jau lieto testētāji. Vari pieteikties; jaunus testētājus pašlaik nepievienojam un uzrakstīsim tev e-pastā, kad varēsi sākt.",
       faq_q7: "Vai CrossAware glabā manu atrašanās vietu?",
       faq_a7: "Mēs neglabājam tavas koordinātas vai maršrutu. Tava atrašanās vieta tiek salīdzināta ar bīstamajām zonām tavā tālrunī; tavas koordinātas netiek sūtītas uz mūsu serveriem. Kad ieej bīstamā zonā vai izej no tās, tavā kontā uz 90 dienām saglabājam zonu un laiku, pēc tam to dzēšam. Šo vēsturi lietotnē vari eksportēt vai dzēst. Šo vēsturi izmantojam arī vispārējai statistikai, piemēram, brīdinājumu skaitam katrā zonā, saglabājot tikai kopsummas. Lai piemērotu tevis izvēlētos pārvietošanās režīmus, lietotne tavā tālrunī glabā ātruma mērījumus par apmēram pēdējo minūti (ātrums un laiks, bez koordinātām); mums tie netiek sūtīti.",
       faq_q8: "Vai ir versija mikromobilitātes flotēm?",
@@ -1988,10 +1988,10 @@
       faq_q11: "Kādās valodās ir CrossAware?",
       faq_a11: "Latviešu un angļu valodā. Visa lietotne, tās paziņojumi un balss brīdinājums ir lietotnē izvēlētajā valodā. Latviešu valodā balss saka „Uzmanību!”, ja tālrunī ir uzstādīta latviešu balss, citādi „Be aware!” angliski.",
       footer_pp: "Mikromobilitātes operatoriem: Pause & Pass →",
-      nav_cta: "Pievienoties testiem",
-      cta_h2a: "Kļūsti par beta testētāju.",
+      nav_cta: "Pieteikties testam",
+      cta_h2a: "Piesakies par beta testētāju.",
       cta_h2b: "Bez maksas, kamēr testējam.",
-      hero_badge: "Android beta atvērta · iOS testēšana pieejama · Rīga, Latvija",
+      hero_badge: "Android un iOS beta · notiek testēšana · Rīga, Latvija",
       hero_h1a: "Sadzirdi. Šķērso.",
       hero_h1b: "Turpini.",
       hero_h1c: "Pirms šķērsošanas vietas mūzika pieklust, lai tu sadzirdētu, kas tuvojas.",
@@ -2004,15 +2004,15 @@
       platform_legend: "Kurā sistēmā vēlies testēt?",
       platform_error: "Izvēlies vismaz vienu: Android vai iOS.",
       email_hint: "Android: tava Google konta e-pasts. iOS: tava Apple konta e-pasts, uz kuru saņemt TestFlight uzaicinājumu.",
-      ok_android: "✅ Paldies! Gaidi Android beta uzaicinājumu e-pastā.",
-      ok_ios: "✅ Paldies! TestFlight uzaicinājumu sūtīsim uz šo e-pastu.",
-      ok_both: "✅ Paldies! Gaidi e-pastā: Android beta uzaicinājums un TestFlight uzaicinājums pienāks uz šo adresi.",
+      ok_android: "✅ Paldies, pieteikums saņemts! Jaunus testētājus pašlaik nepievienojam; uzrakstīsim tev e-pastā, kad varēsi sākt testēt Android versiju.",
+      ok_ios: "✅ Paldies, pieteikums saņemts! Jaunus testētājus pašlaik nepievienojam; uzrakstīsim tev e-pastā, kad varēsi sākt testēt iOS versiju.",
+      ok_both: "✅ Paldies, pieteikums saņemts! Jaunus testētājus pašlaik nepievienojam; uzrakstīsim tev e-pastā, kad varēsi sākt testēt Android un iOS versiju.",
       follow_us: 'Seko mums <a href="https://www.instagram.com/cross_aware/" target="_blank" rel="noopener">Instagram</a> un <a href="https://www.facebook.com/profile.php?id=61598006786237" target="_blank" rel="noopener">Facebook</a>.',
       send_error: "Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz vai raksti uz hello@crossaware.com.",
       notify_me: "Pieteikties",
-      waitlist_note: "Norādi sava Google konta (Android) vai Apple konta (iPhone) e-pastu. SIA „DAGAR” to izmantos tikai, lai uzaicinātu tevi izvēlētajā beta testā: caur Google Play (Google to saņem testētāju sarakstam) vai Apple TestFlight (Apple nosūta uzaicinājumu un dalās ar mums ar beta versijas avāriju un lietošanas datiem). Pieteikumus apkopo Formspree (ASV). Atteikties vari jebkurā brīdī. Jaunāks par 13? Piesaka vecāks. <a href=\"/lv/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privātuma politika</a>", // Legal v1.9 (2026-12-03)
+      waitlist_note: "Norādi sava Google konta (Android) vai Apple konta (iPhone) e-pastu. SIA „DAGAR” to izmantos tikai, lai uzaicinātu tevi izvēlētajā beta testā: caur Google Play (Google to saņem testētāju sarakstam) vai Apple TestFlight (Apple nosūta uzaicinājumu un dalās ar mums ar beta versijas avāriju un lietošanas datiem). Pieteikumus apkopo Formspree (ASV). Ja 6 mēnešu laikā pēc pieteikšanās tevi neuzaicināsim, tavu pieteikumu dzēsīsim. Atteikties vari jebkurā brīdī. Jaunāks par 13? Piesaka vecāks. <a href=\"/lv/privacy.html\" style=\"color:inherit;text-decoration:underline\">Privātuma politika</a>", // Legal v1.9 (2026-12-03)
       hero_built: "🇱🇻 Veidots Rīgā",
-      beta_open: "Android beta testēšana ir atvērta. CrossAware jau var testēt arī iOS: piesakies, un mēs tevi uzaicināsim caur TestFlight.",
+      beta_open: "Vari pieteikties Android un iOS beta testam. Jaunus testētājus pašlaik nepievienojam; uzrakstīsim tev e-pastā, kad varēsi sākt.",
       scroll_hint: 'Ritini, lai uzzinātu vairāk',
       problem_label: 'Problēma',
       problem_stat_a: "no 116 reģistrētiem negadījumiem ar gājējiem austiņās bija iesaistīts vilciens",
@@ -2034,7 +2034,7 @@
       video_note: "Mūzika un skaņas efekti, bez runas; teksts ekrānā latviski.",
       video_fallback: "Lejupielādēt video (MP4, 6,4 MB)",
       video_text_label: "Video teksts latviski",
-      howto_label: "Kā sākt",
+      howto_label: "Kā sākt · testētājiem",
       howto_h2: "Sāc lietot 40 sekundēs",
       howto_note: "Mūzika un skaņas efekti, bez runas; teksts un lietotnes ekrāni latviski.",
       howto_fallback: "Lejupielādēt video (MP4, 7,9 MB)",
@@ -2081,7 +2081,7 @@
       rm2_tag: "🤖 Android beta",
       rm3_phase: 'Tagad — iOS testēšana',
       rm3_title: 'iPhone lietotne',
-      rm3_body: "CrossAware jau var testēt arī iOS: piesakies, un mēs tevi uzaicināsim caur TestFlight.",
+      rm3_body: "iOS versiju caur TestFlight jau lieto testētāji. Vari pieteikties; jaunus testētājus pašlaik nepievienojam un uzrakstīsim tev e-pastā, kad varēsi sākt.",
       rm3_tag: "🍎 iOS testēšana",
       rm4_phase: '3. fāze — Izaugsme',
       rm4_title: "Vēlāk: vairāk pilsētu un funkcijas vecākiem",
