@@ -1117,7 +1117,7 @@
   @media (max-width: 340px) { nav { padding-inline: 12px; } nav .logo { font-size: 16px; gap: 6px; } nav .lang-btn { padding-inline: 13px; } }
   /* Phones: sign-up form right under the headline; intro text moves below it; one-row header at the top */
   @media (max-width: 600px) {
-    .hero { padding-top: 112px; }
+    .hero { padding-top: var(--nav-h); } /* clears the two-row header by 14-16px */
     .hero-grid { gap: 0; }
     .hero-copy { display: contents; }
     .hero-badge { order: 1; justify-self: start; margin-bottom: 10px; }
